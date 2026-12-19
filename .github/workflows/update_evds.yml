@@ -1,0 +1,32 @@
+name: Update TCMB EVDS & FX Data (Every 3 Days)
+
+on:
+  schedule:
+    - cron: '0 6 */3 * *'
+  workflow_dispatch: 
+permissions:
+  contents: write
+
+jobs:
+  update-evds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: EVDS verilerini çek ve data.json oluştur
+        env:
+          EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+        run: python update_evds.py
+
+      - name: Güncel data.json dosyasını depoya kaydet
+        run: |
+          git config user.name "CensoredQuant-Bot"
+          git config user.email "bot@censoredquant.local"
+          git add data.json
+          git diff --staged --quiet || (git commit -m "chore: update TCMB EVDS & FX data.json" && git push)
