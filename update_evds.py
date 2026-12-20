@@ -5,30 +5,29 @@ import urllib.request
 import urllib.parse
 
 EVDS_API_KEY = os.environ.get("EVDS_API_KEY", "").strip()
-BASE_URL = "https://evds2.tcmb.gov.tr/service/evds/"
 
 # 17 Makro & Parasal Gösterge (EVDS Seri Kodları)
 MACRO_SERIES_MAP = {
-    "cpi_mom":       {"code": "TP.FG.J0",       "freq": 5}, # TÜFE Aylık Değişim
-    "hh_infl_exp":   {"code": "TP.ENFBEK.I1",   "freq": 5}, # 12 Ay Sonrası Enflasyon Beklentisi
-    "cb_reserves":   {"code": "TP.AB.TOPLAM",   "freq": 3}, # TCMB Brüt Rezervleri
-    "net_reserves":  {"code": "TP.AB.B1",       "freq": 3}, # Net Rezervler
-    "kkm_usd":       {"code": "TP.KKM.K1",      "freq": 5}, # KKM Bakiyesi
-    "deposits":      {"code": "TP.TRY.MT06",    "freq": 3}, # Bankacılık Mevduatları
-    "bank_loans":    {"code": "TP.KREDI.L001",  "freq": 3}, # Bankacılık Kredileri
-    "monetary_base": {"code": "TP.PR.ARZ01",    "freq": 3}, # Parasal Taban
-    "m1_supply":     {"code": "TP.PR.ARZ11",    "freq": 3}, # M1 Para Arzı
-    "m2_supply":     {"code": "TP.PR.ARZ12",    "freq": 3}, # M2 Para Arzı
-    "m3_supply":     {"code": "TP.PR.ARZ13",    "freq": 3}, # M3 Para Arzı
-    "policy_rate":   {"code": "TP.PF.FF.GUN",   "freq": 1}, # TCMB Politika Faizi
-    "overnight_rate":{"code": "TP.APIFON4",     "freq": 1}, # TCMB Gecelik Faiz Oranı
-    "tlref":         {"code": "TP.BISTTLREF.ORAN", "freq": 1}, # TLREF Gecelik Referans Oranı
-    "bond_2y":       {"code": "TP.DIBSF.2Y",    "freq": 1}, # 2Y Devlet Tahvili Faizi
-    "bond_10y":      {"code": "TP.DIBSF.10Y",   "freq": 1}, # 10Y Devlet Tahvili Faizi
-    "bond_30y":      {"code": "TP.DIBSF.30Y",   "freq": 1}, # 30Y Devlet Tahvili Faizi
+    "cpi_mom":        {"code": "TP.FG.J0",          "freq": 5}, # TÜFE Aylık Değişim
+    "hh_infl_exp":    {"code": "TP.ENFBEK.I1",      "freq": 5}, # 12 Ay Sonrası Enflasyon Beklentisi
+    "cb_reserves":    {"code": "TP.AB.TOPLAM",      "freq": 3}, # TCMB Brüt Rezervleri
+    "net_reserves":   {"code": "TP.AB.B1",          "freq": 3}, # Net Rezervler
+    "kkm_usd":        {"code": "TP.KKM.K1",         "freq": 5}, # KKM Bakiyesi
+    "deposits":       {"code": "TP.TRY.MT06",       "freq": 3}, # Bankacılık Mevduatları
+    "bank_loans":     {"code": "TP.KREDI.L001",     "freq": 3}, # Bankacılık Kredileri
+    "monetary_base":  {"code": "TP.PR.ARZ01",       "freq": 3}, # Parasal Taban
+    "m1_supply":      {"code": "TP.PR.ARZ11",       "freq": 3}, # M1 Para Arzı
+    "m2_supply":      {"code": "TP.PR.ARZ12",       "freq": 3}, # M2 Para Arzı
+    "m3_supply":      {"code": "TP.PR.ARZ13",       "freq": 3}, # M3 Para Arzı
+    "policy_rate":    {"code": "TP.PF.FF.GUN",      "freq": 1}, # TCMB Politika Faizi
+    "overnight_rate": {"code": "TP.APIFON4",        "freq": 1}, # TCMB Gecelik Faiz Oranı
+    "tlref":          {"code": "TP.BISTTLREF.ORAN", "freq": 1}, # TLREF Gecelik Referans Oranı
+    "bond_2y":        {"code": "TP.DIBSF.2Y",       "freq": 1}, # 2Y Devlet Tahvili Faizi
+    "bond_10y":       {"code": "TP.DIBSF.10Y",      "freq": 1}, # 10Y Devlet Tahvili Faizi
+    "bond_30y":       {"code": "TP.DIBSF.30Y",      "freq": 1}, # 30Y Devlet Tahvili Faizi
 }
 
-# Döviz Kurları (TCMB EVDS Döviz Satış / Efektif Kurları)
+# Döviz Kurları (TCMB EVDS Döviz Alış Kurları)
 FX_SERIES_MAP = {
     "USD/TRY": "TP.DK.USD.A.YTL",
     "EUR/TRY": "TP.DK.EUR.A.YTL",
@@ -37,6 +36,14 @@ FX_SERIES_MAP = {
     "AUD/TRY": "TP.DK.AUD.A.YTL",
     "BRL/TRY": "TP.DK.BRL.A.YTL",
 }
+
+def parse_float(val):
+    if val is None or val == "" or val == "ND":
+        return None
+    try:
+        return float(str(val).replace(",", "."))
+    except Exception:
+        return None
 
 def fetch_evds_series(series_code, start_date, end_date, freq=None):
     params = {
@@ -48,36 +55,48 @@ def fetch_evds_series(series_code, start_date, end_date, freq=None):
     if freq:
         params["frequency"] = str(freq)
 
-    url = BASE_URL + "&".join(f"{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
-    req = urllib.request.Request(url, headers={"key": EVDS_API_KEY, "User-Agent": "CensoredQuant-Bot/1.0"})
-
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        return data.get("items", [])
-
-def parse_float(val):
-    if val is None or val == "":
-        return None
-    try:
-        return float(str(val).replace(",", "."))
-    except ValueError:
-        return None
+    query = "&".join(f"{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
+    endpoints = [
+        f"https://evds2.tcmb.gov.tr/service/evds/{query}",
+        f"https://evds3.tcmb.gov.tr/service/evds/{query}",
+    ]
+    last_err = None
+    for url in endpoints:
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "key": EVDS_API_KEY,
+                    "Accept": "application/json",
+                    "User-Agent": "Mozilla/5.0 (compatible; CensoredQuant-Bot/1.0)",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                raw = resp.read().decode("utf-8", errors="replace").strip()
+                if not raw:
+                    last_err = f"Boş yanıt ({url})"
+                    continue
+                if not raw.startswith("{"):
+                    last_err = f"JSON değil (HTTP {resp.status}): {raw[:160]!r}"
+                    continue
+                data = json.loads(raw)
+                return data.get("items", [])
+        except Exception as e:
+            last_err = f"{url} -> {e}"
+            continue
+    raise ValueError(last_err or "EVDS yanıt vermedi")
 
 def main():
-    if not EVDS_API_KEY:
-        print("HATA: EVDS_API_KEY ortam değişkeni tanımlı değil!")
-        raise SystemExit(1)
-
     today = datetime.date.today()
-    start_macro = (today - datetime.timedelta(days=400)).strftime("%d-%m-%Y")
-    start_fx = (today - datetime.timedelta(days=14)).strftime("%d-%m-%Y")
     end_date = today.strftime("%d-%m-%Y")
+    start_fx = (today - datetime.timedelta(days=14)).strftime("%d-%m-%Y")
+    start_macro = (today - datetime.timedelta(days=420)).strftime("%d-%m-%Y")
 
     output = {
         "updated_at": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
         "source": "TCMB EVDS API",
         "fx": {},
-        "macro": {}
+        "macro": {},
     }
 
     # 1. Döviz Kurlarını Çek
@@ -99,12 +118,10 @@ def main():
     if "EUR/TRY" in fx_raw:
         output["fx"]["EUR/TRY"] = round(fx_raw["EUR/TRY"], 4)
     if "JPY/TRY" in fx_raw:
-        # EVDS TP.DK.JPY.A.YTL zaten 100 JPY karşılığı TRY değeridir
         output["fx"]["100JPY/TRY"] = round(fx_raw["JPY/TRY"], 4)
     if "CHF/TRY" in fx_raw:
         output["fx"]["CHF/TRY"] = round(fx_raw["CHF/TRY"], 4)
 
-    # Çapraz Kurlar (Carry Trade Tablosu İçin)
     if "USD/TRY" in fx_raw and "JPY/TRY" in fx_raw and fx_raw["JPY/TRY"] > 0:
         output["fx"]["USD/JPY"] = round((fx_raw["USD/TRY"] / fx_raw["JPY/TRY"]) * 100, 2)
     if "AUD/TRY" in fx_raw and "JPY/TRY" in fx_raw and fx_raw["JPY/TRY"] > 0:
