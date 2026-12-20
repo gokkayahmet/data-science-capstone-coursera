@@ -14,11 +14,11 @@ MACRO_SERIES_MAP = {
     "net_reserves":   {"codes": ["TP.AB.B1"],                                                                 "freq": 3},                      # Net Rezervler
     "kkm_usd":        {"codes": ["TP.KKM.K1"],                                                                "freq": 5},                      # KKM Bakiyesi
     "deposits":       {"codes": ["TP.TRY.MT06"],                                                              "freq": 3},                      # Bankacılık Mevduatları
-    "bank_loans":     {"codes": ["TP.KREDI.L001", "TP.BKR.K1", "TP.KREDI.L002", "TP.BKR.K2", "TP.KREDI.01"],   "freq": 3},                      # Bankacılık Kredileri
+    "bank_loans":     {"codes": ["TP.HPBITABLO2.22"],                                                         "freq": 3},                      # Bankacılık Sektörü Toplam Krediler
     "monetary_base":  {"codes": ["TP.PR.ARZ01", "TP.PR.ARZ.01", "TP.AB.A01"],                                 "freq": 3},                      # Parasal Taban
-    "m1_supply":      {"codes": ["TP.PR.ARZ11", "TP.PR.ARZ.11", "TP.PR.ARZ02", "TP.PR.ARZ.02", "TP.PR.M1"],    "freq": 3},                      # M1 Para Arzı
-    "m2_supply":      {"codes": ["TP.PR.ARZ12", "TP.PR.ARZ.12", "TP.PR.ARZ03", "TP.PR.ARZ.03", "TP.PR.M2"],    "freq": 3},                      # M2 Para Arzı
-    "m3_supply":      {"codes": ["TP.PR.ARZ13", "TP.PR.ARZ.13", "TP.PR.ARZ04", "TP.PR.ARZ.04", "TP.PR.M3"],    "freq": 3},                      # M3 Para Arzı
+    "m1_supply":      {"codes": ["TP.HPBITABLO1.2"],                                                          "freq": 3},                      # M1 Para Arzı
+    "m2_supply":      {"codes": ["TP.HPBITABLO1.11"],                                                         "freq": 3},                      # M2 Para Arzı
+    "m3_supply":      {"codes": ["TP.HPBITABLO1.18"],                                                         "freq": 3},                      # M3 Para Arzı
     "policy_rate":    {"codes": ["TP.PF.FF.GUN", "TP.APIFON4", "TP.PF.PPF"],                                  "freq": 1},                      # TCMB Politika Faizi
     "overnight_rate": {"codes": ["TP.APIFON4"],                                                               "freq": 1},                      # TCMB Gecelik Faiz Oranı
     "tlref":          {"codes": ["TP.BISTTLREF.ORAN"],                                                        "freq": 1},                      # TLREF Gecelik Referans Oranı
