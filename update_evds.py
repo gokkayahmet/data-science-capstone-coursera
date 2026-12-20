@@ -56,9 +56,10 @@ def fetch_evds_series(series_code, start_date, end_date, freq=None):
         params["frequency"] = str(freq)
 
     query = "&".join(f"{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
+    # Güncel EVDS3 (igmevdsms-dis) birincil API uç noktası + yedekler
     endpoints = [
+        f"https://evds3.tcmb.gov.tr/igmevdsms-dis/{query}",
         f"https://evds2.tcmb.gov.tr/service/evds/{query}",
-        f"https://evds3.tcmb.gov.tr/service/evds/{query}",
     ]
     last_err = None
     for url in endpoints:
@@ -77,7 +78,7 @@ def fetch_evds_series(series_code, start_date, end_date, freq=None):
                     last_err = f"Boş yanıt ({url})"
                     continue
                 if not raw.startswith("{"):
-                    last_err = f"JSON değil (HTTP {resp.status}): {raw[:160]!r}"
+                    last_err = f"JSON değil ({url}): {raw[:120]!r}"
                     continue
                 data = json.loads(raw)
                 return data.get("items", [])
@@ -85,6 +86,33 @@ def fetch_evds_series(series_code, start_date, end_date, freq=None):
             last_err = f"{url} -> {e}"
             continue
     raise ValueError(last_err or "EVDS yanıt vermedi")
+
+def fetch_fallback_fx():
+    """EVDS erişilemediğinde 8 FX kurunu açık piyasa API'sinden doldurur."""
+    url = "https://open.er-api.com/v6/latest/USD"
+    req = urllib.request.Request(url, headers={"User-Agent": "CensoredQuant-Bot/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        rates = data.get("rates", {})
+        if not rates or "TRY" not in rates:
+            return {}
+        usd_try = float(rates["TRY"])
+        res = {"USD/TRY": round(usd_try, 4)}
+        if "EUR" in rates:
+            res["EUR/TRY"] = round(usd_try / float(rates["EUR"]), 4)
+        if "JPY" in rates:
+            jpy = float(rates["JPY"])
+            res["100JPY/TRY"] = round((usd_try / jpy) * 100, 4)
+            res["USD/JPY"] = round(jpy, 2)
+            if "AUD" in rates:
+                res["AUD/JPY"] = round(jpy / float(rates["AUD"]), 2)
+            if "BRL" in rates:
+                res["BRL/JPY"] = round(jpy / float(rates["BRL"]), 2)
+        if "CHF" in rates:
+            chf = float(rates["CHF"])
+            res["CHF/TRY"] = round(usd_try / chf, 4)
+            res["USD/CHF"] = round(chf, 4)
+        return res
 
 def main():
     today = datetime.date.today()
@@ -130,6 +158,16 @@ def main():
         output["fx"]["BRL/JPY"] = round((fx_raw["BRL/TRY"] / fx_raw["JPY/TRY"]) * 100, 2)
     if "USD/TRY" in fx_raw and "CHF/TRY" in fx_raw and fx_raw["CHF/TRY"] > 0:
         output["fx"]["USD/CHF"] = round(fx_raw["USD/TRY"] / fx_raw["CHF/TRY"], 4)
+
+    # Eğer EVDS'den FX gelmediyse yedek açık piyasa API'sini kullan
+    if len(output["fx"]) == 0:
+        try:
+            fallback_fx = fetch_fallback_fx()
+            if fallback_fx:
+                output["fx"].update(fallback_fx)
+                print(f"[FX YEDEK] {len(fallback_fx)} döviz kuru open.er-api.com üzerinden çekildi.")
+        except Exception as e:
+            print(f"[FX YEDEK HATA]: {e}")
 
     # 2. 17 Makro Seriyi Çek (Son 12 Gözlem)
     for series_id, meta in MACRO_SERIES_MAP.items():
