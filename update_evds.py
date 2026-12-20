@@ -4,34 +4,39 @@ import datetime
 import urllib.request
 import urllib.parse
 
+try:
+    import yfinance as yf
+except ImportError:
+    yf = None
+
 EVDS_API_KEY = os.environ.get("EVDS_API_KEY", "").strip()
 
 # 17 Makro & Parasal Gösterge (Her biri için birincil + alternatif EVDS seri kodları)
 MACRO_SERIES_MAP = {
-    "cpi_mom":        {"codes": ["TP.FG.J0"],                                                                 "freq": 5, "pct_change": True},  # TÜFE Aylık % Değişim
-    "hh_infl_exp":    {"codes": ["TP.ENFBEK.I1", "TP.ENFBEK.H1", "TP.ENFBEK.I2", "TP.ENFBEK.B2", "TP.DK.ENF"], "freq": 5},                     # 12 Ay Sonrası Enflasyon Beklentisi
-    "cb_reserves":    {"codes": ["TP.AB.TOPLAM"],                                                             "freq": 3},                      # TCMB Brüt Rezervleri
-    "net_reserves":   {"codes": ["TP.AB.B1"],                                                                 "freq": 3},                      # Net Rezervler
-    "kkm_usd":        {"codes": ["TP.KKM.K1"],                                                                "freq": 5},                      # KKM Bakiyesi
-    "deposits":       {"codes": ["TP.TRY.MT06"],                                                              "freq": 3},                      # Bankacılık Mevduatları
-    "bank_loans":     {"codes": ["TP.HPBITABLO2.22"],                                                         "freq": 3},                      # Bankacılık Sektörü Toplam Krediler
-    "monetary_base":  {"codes": ["TP.PR.ARZ01", "TP.PR.ARZ.01", "TP.AB.A01"],                                 "freq": 3},                      # Parasal Taban
-    "m1_supply":      {"codes": ["TP.HPBITABLO1.2"],                                                          "freq": 3},                      # M1 Para Arzı
-    "m2_supply":      {"codes": ["TP.HPBITABLO1.11"],                                                         "freq": 3},                      # M2 Para Arzı
-    "m3_supply":      {"codes": ["TP.HPBITABLO1.18"],                                                         "freq": 3},                      # M3 Para Arzı
-    "policy_rate":    {"codes": ["TP.PF.FF.GUN", "TP.APIFON4", "TP.PF.PPF"],                                  "freq": 1},                      # TCMB Politika Faizi
-    "overnight_rate": {"codes": ["TP.APIFON4"],                                                               "freq": 1},                      # TCMB Gecelik Faiz Oranı
-    "tlref":          {"codes": ["TP.BISTTLREF.ORAN"],                                                        "freq": 1},                      # TLREF Gecelik Referans Oranı
-    "bond_2y":        {"codes": ["TP.DIBSF.2Y", "TP.MT2Y", "TP.KTF17"],                                       "freq": 1},                      # 2Y Devlet Tahvili Faizi
-    "bond_10y":       {"codes": ["TP.DIBSF.10Y", "TP.MT10Y", "TP.KTF18"],                                     "freq": 1},                      # 10Y Devlet Tahvili Faizi
-    "bond_30y":       {"codes": ["TP.DIBSF.30Y", "TP.MT30Y", "TP.KTF19"],                                     "freq": 1},                      # 30Y Devlet Tahvili Faizi
+    "cpi_mom":        {"codes": ["TP.FG.J0"],                                                                 "freq": 5, "pct_change": True},
+    "hh_infl_exp":    {"codes": ["TP.ENFBEK.I1", "TP.ENFBEK.H1", "TP.ENFBEK.I2", "TP.ENFBEK.B2", "TP.DK.ENF"], "freq": 5},
+    "cb_reserves":    {"codes": ["TP.AB.TOPLAM"],                                                             "freq": 3},
+    "net_reserves":   {"codes": ["TP.AB.B1"],                                                                 "freq": 3},
+    "kkm_usd":        {"codes": ["TP.KKM.K1"],                                                                "freq": 5},
+    "deposits":       {"codes": ["TP.TRY.MT06"],                                                              "freq": 3},
+    "bank_loans":     {"codes": ["TP.HPBITABLO2.22"],                                                         "freq": 3},
+    "monetary_base":  {"codes": ["TP.PR.ARZ01", "TP.PR.ARZ.01", "TP.AB.A01"],                                 "freq": 3},
+    "m1_supply":      {"codes": ["TP.HPBITABLO1.2"],                                                          "freq": 3},
+    "m2_supply":      {"codes": ["TP.HPBITABLO1.11"],                                                         "freq": 3},
+    "m3_supply":      {"codes": ["TP.HPBITABLO1.18"],                                                         "freq": 3},
+    "policy_rate":    {"codes": ["TP.PF.FF.GUN", "TP.APIFON4", "TP.PF.PPF"],                                  "freq": 1},
+    "overnight_rate": {"codes": ["TP.APIFON4"],                                                               "freq": 1},
+    "tlref":          {"codes": ["TP.BISTTLREF.ORAN"],                                                        "freq": 1},
+    "bond_2y":        {"codes": ["TP.DIBSF.2Y", "TP.MT2Y", "TP.KTF17"],                                       "freq": 1},
+    "bond_10y":       {"codes": ["TP.DIBSF.10Y", "TP.MT10Y", "TP.KTF18"],                                     "freq": 1},
+    "bond_30y":       {"codes": ["TP.DIBSF.30Y", "TP.MT30Y", "TP.KTF19"],                                     "freq": 1},
 }
 
 # Döviz Kurları (TCMB EVDS Döviz Alış Kurları)
 FX_SERIES_MAP = {
     "USD/TRY": "TP.DK.USD.A.YTL",
     "EUR/TRY": "TP.DK.EUR.A.YTL",
-    "JPY/TRY": "TP.DK.JPY.A.YTL", # EVDS 100 JPY cinsindendir
+    "JPY/TRY": "TP.DK.JPY.A.YTL",  # EVDS 100 JPY cinsindendir
     "CHF/TRY": "TP.DK.CHF.A.YTL",
     "AUD/TRY": "TP.DK.AUD.A.YTL",
     "BRL/TRY": "TP.DK.BRL.A.YTL",
@@ -56,7 +61,6 @@ def fetch_evds_series(series_code, start_date, end_date, freq=None):
         params["frequency"] = str(freq)
 
     query = "&".join(f"{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
-    # Güncel EVDS3 (igmevdsms-dis) birincil API uç noktası + yedekler
     endpoints = [
         f"https://evds3.tcmb.gov.tr/igmevdsms-dis/{query}",
         f"https://evds2.tcmb.gov.tr/service/evds/{query}",
@@ -88,7 +92,6 @@ def fetch_evds_series(series_code, start_date, end_date, freq=None):
     raise ValueError(last_err or "EVDS yanıt vermedi")
 
 def fetch_first_valid_series(codes, start_date, end_date, freq=None):
-    """Verilen seri kodlarından ilk veri döndüreni çeker."""
     for code in codes:
         try:
             items = fetch_evds_series(code, start_date, end_date, freq)
@@ -102,7 +105,6 @@ def fetch_first_valid_series(codes, start_date, end_date, freq=None):
     return None, []
 
 def fetch_fallback_fx():
-    """EVDS erişilemediğinde 8 FX kurunu açık piyasa API'sinden doldurur."""
     url = "https://open.er-api.com/v6/latest/USD"
     req = urllib.request.Request(url, headers={"User-Agent": "CensoredQuant-Bot/1.0"})
     with urllib.request.urlopen(req, timeout=20) as resp:
@@ -128,6 +130,58 @@ def fetch_fallback_fx():
             res["USD/CHF"] = round(chf, 4)
         return res
 
+def fetch_yahoo_market_data():
+    if yf is None:
+        print("[YF UYARI] yfinance kurulu değil, atlanıyor.")
+        return {}, {}
+
+    tickers_map = {
+        "sp500":   {"symbol": "^GSPC",    "type": "index"},
+        "ndx":     {"symbol": "^NDX",     "type": "index"},
+        "dax":     {"symbol": "^GDAXI",   "type": "index"},
+        "n225":    {"symbol": "^N225",    "type": "index"},
+        "vix":     {"symbol": "^VIX",     "type": "vol"},
+        "move":    {"symbol": "^MOVE",    "type": "vol"},
+        "us2y":    {"symbol": "^IRX",     "type": "yield"},
+        "us10y":   {"symbol": "^TNX",     "type": "yield"},
+        "us30y":   {"symbol": "^TYX",     "type": "yield"},
+        "dxy":     {"symbol": "DX-Y.NYB", "type": "index"},
+        "gold":    {"symbol": "GC=F",     "type": "cmdty"},
+        "brent":   {"symbol": "BZ=F",     "type": "cmdty"},
+        "bist100": {"symbol": "XU100.IS", "type": "tr"},
+    }
+
+    global_data = {}
+    tr_market = {}
+
+    for key, meta in tickers_map.items():
+        sym = meta["symbol"]
+        try:
+            hist = yf.Ticker(sym).history(period="7d")
+            closes = hist["Close"].dropna().tolist() if hist is not None and not hist.empty else []
+            if len(closes) == 0:
+                print(f"[YF EKSİK] {key} ({sym})")
+                continue
+            last_val = float(closes[-1])
+            prev_val = float(closes[-2]) if len(closes) >= 2 else last_val
+            diff = last_val - prev_val
+            pct = (diff / prev_val * 100.0) if prev_val != 0 else 0.0
+
+            entry = {
+                "price": round(last_val, 2),
+                "diff": round(diff, 2),
+                "pct": round(pct, 2),
+            }
+            if meta["type"] == "tr":
+                tr_market[key] = entry
+            else:
+                global_data[key] = entry
+            print(f"[YF OK] {key} ({sym}): {entry['price']} ({entry['pct']:+.2f}%)")
+        except Exception as e:
+            print(f"[YF UYARI] {key} ({sym}): {e}")
+
+    return global_data, tr_market
+
 def main():
     today = datetime.date.today()
     end_date = today.strftime("%d-%m-%Y")
@@ -136,9 +190,11 @@ def main():
 
     output = {
         "updated_at": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
-        "source": "TCMB EVDS API",
+        "source": "TCMB EVDS & Yahoo Finance API",
         "fx": {},
         "macro": {},
+        "global": {},
+        "tr_market": {},
     }
 
     # 1. Döviz Kurlarını Çek
@@ -154,7 +210,6 @@ def main():
         except Exception as e:
             print(f"[FX UYARI] {pair_key} ({code}): {e}")
 
-    # Doğrudan ve Çapraz Pariteleri Hesapla
     if "USD/TRY" in fx_raw:
         output["fx"]["USD/TRY"] = round(fx_raw["USD/TRY"], 4)
     if "EUR/TRY" in fx_raw:
@@ -173,7 +228,6 @@ def main():
     if "USD/TRY" in fx_raw and "CHF/TRY" in fx_raw and fx_raw["CHF/TRY"] > 0:
         output["fx"]["USD/CHF"] = round(fx_raw["USD/TRY"] / fx_raw["CHF/TRY"], 4)
 
-    # Eğer EVDS'den eksik kalan FX kuru varsa (ör. BRL/JPY) yedek açık piyasa API'sinden tamamla
     if len(output["fx"]) < 8:
         try:
             fallback_fx = fetch_fallback_fx()
@@ -192,7 +246,6 @@ def main():
                 print(f"[MAKRO EKSİK] {series_id} - denenen kodlar: {meta['codes']}")
                 continue
 
-            # TÜFE endeksini aylık % değişime çevir
             if meta.get("pct_change") and len(vals) >= 2:
                 pct_vals = []
                 for i in range(1, len(vals)):
@@ -208,10 +261,15 @@ def main():
         except Exception as e:
             print(f"[MAKRO UYARI] {series_id}: {e}")
 
+    # 3. Yahoo Finance Küresel Endeksler, Tahvil, Volatilite & BIST 100
+    g_data, tr_data = fetch_yahoo_market_data()
+    output["global"] = g_data
+    output["tr_market"] = tr_data
+
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"Başarılı: {len(output['fx'])} FX kuru ve {len(output['macro'])} makro seri data.json dosyasına yazıldı.")
+    print(f"Başarılı: {len(output['fx'])} FX, {len(output['macro'])} makro, {len(output['global'])} global ve {len(output['tr_market'])} TR piyasa verisi data.json dosyasına yazıldı.")
 
 if __name__ == "__main__":
     main()
