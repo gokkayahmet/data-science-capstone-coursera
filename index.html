@@ -6,12 +6,6 @@
   <title>CensoredQuant | Quantitative Finance & Macro Research Terminal</title>
   <meta name="description" content="CensoredQuant — Türkiye & Küresel Piyasa Analizleri, FX Carry Trade Matrisi, Black-Scholes & 3D Implied Volatility Yüzeyi, TCMB EVDS Makro Benchmark Laboratuvarı." />
 
-  <!-- Open Graph & Social Meta -->
-  <meta property="og:title" content="CensoredQuant | Quantitative Finance & Macro Research Terminal" />
-  <meta property="og:description" content="Türkiye & Küresel Piyasalar, FX Carry Trade, Black-Scholes Opsiyon Fiyatlama ve TCMB EVDS Benchmark Terminali." />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -68,9 +62,7 @@
       width: max-content;
       animation: tickerScroll 36s linear infinite;
     }
-    .animate-ticker:hover {
-      animation-play-state: paused;
-    }
+    .animate-ticker:hover { animation-play-state: paused; }
     .grid-bg {
       background-image:
         linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
@@ -94,7 +86,6 @@
         </div>
       </a>
 
-      <!-- Desktop Nav Links -->
       <nav class="hidden lg:flex items-center gap-1.5 text-xs font-mono">
         <a href="#market-overview" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-surface transition">02 Piyasa &amp; Carry</a>
         <a href="#options-lab" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-surface transition">03 Türev &amp; Volatilite</a>
@@ -104,7 +95,6 @@
         <a href="#about" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-surface transition">07 Hakkında</a>
       </nav>
 
-      <!-- Status Pill -->
       <div class="flex items-center gap-2 shrink-0">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-quantGreen/10 border border-quantGreen/30 text-quantGreen font-mono text-[11px]">
           <span class="w-1.5 h-1.5 rounded-full bg-quantGreen animate-pulse"></span>
@@ -113,19 +103,6 @@
       </div>
     </div>
 
-    <!-- Mobile / Tablet Scrollable Quick Nav Strip -->
-    <div class="lg:hidden border-t border-borderDark/70 bg-surface/90 px-3 py-2 overflow-x-auto no-scrollbar">
-      <div class="flex items-center gap-2 w-max font-mono text-[11px]">
-        <a href="#market-overview" class="px-3 py-1.5 rounded-full bg-panelDark border border-borderDark text-slate-200 whitespace-nowrap">02 Piyasa &amp; Carry</a>
-        <a href="#options-lab" class="px-3 py-1.5 rounded-full bg-panelDark border border-borderDark text-slate-200 whitespace-nowrap">03 Türev &amp; Volatilite</a>
-        <a href="#quant-lab" class="px-3 py-1.5 rounded-full bg-panelDark border border-borderDark text-slate-200 whitespace-nowrap">04 EVDS Benchmark</a>
-        <a href="#research-notes" class="px-3 py-1.5 rounded-full bg-panelDark border border-borderDark text-slate-200 whitespace-nowrap">05 Araştırma &amp; PPK</a>
-        <a href="#video-lab" class="px-3 py-1.5 rounded-full bg-panelDark border border-borderDark text-slate-200 whitespace-nowrap">06 Video Dersler</a>
-        <a href="#about" class="px-3 py-1.5 rounded-full bg-panelDark border border-borderDark text-slate-200 whitespace-nowrap">07 Hakkında</a>
-      </div>
-    </div>
-
-    <!-- Live Market Ticker Strip -->
     <div class="border-t border-borderDark/80 bg-obsidian/95 py-1.5 overflow-hidden">
       <div class="animate-ticker font-mono text-[11px] text-slate-400 flex items-center gap-8 px-4">
         <span>USD/TRY <strong class="text-white" id="tickerUsdTry">35.4200</strong> <span class="text-quantGreen">+0.14%</span></span>
@@ -138,19 +115,11 @@
         <span>VIX <strong class="text-quantBlue">14.20</strong> <span class="text-quantGreen">-0.65</span></span>
         <span>US 10Y <strong class="text-white">4.28%</strong></span>
         <span>XAU/USD <strong class="text-quantAmber">2,684.50</strong></span>
-        <!-- Duplicate for seamless loop -->
-        <span>USD/TRY <strong class="text-white">35.4200</strong> <span class="text-quantGreen">+0.14%</span></span>
-        <span>EUR/TRY <strong class="text-white">38.1850</strong> <span class="text-quantGreen">+0.21%</span></span>
-        <span>BIST 100 <strong class="text-white">9,845.20</strong> <span class="text-quantGreen">+1.18%</span></span>
-        <span>TR 5Y CDS <strong class="text-quantAmber">258.4 bps</strong> <span class="text-quantGreen">-3.2 bps</span></span>
-        <span>TCMB POLİTİKA <strong class="text-quantBlue">47.50%</strong></span>
-        <span>S&amp;P 500 <strong class="text-white">6,042.10</strong> <span class="text-quantGreen">+0.45%</span></span>
-        <span>VIX <strong class="text-quantBlue">14.20</strong></span>
       </div>
     </div>
   </header>
 
-  <!-- 01 // HERO SECTION -->
+  <!-- 01 // HERO -->
   <section id="top" class="relative grid-bg border-b border-borderDark py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-quantGreen/10 border border-quantGreen/30 text-quantGreen font-mono text-xs mb-5">
@@ -162,81 +131,60 @@
             Kantitatif Finans, Türev Fiyatlama &amp; <span class="text-quantGreen">Makro Veri Laboratuvarı</span>
           </h1>
           <p class="mt-4 text-slate-400 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Finansal piyasaların arkasındaki matematiksel yapıyı görünür kılan kurumsal analiz terminali: FX Carry Trade matrisi, Black-Scholes &amp; Bloomberg OVDV 3D zımni volatilite yüzeyi, TCMB EVDS / TÜİK makro benchmark kıyaslamaları ve kantitatif araştırma bültenleri.
+            Finansal piyasaların arkasındaki matematiksel yapıyı görünür kılan kurumsal analiz terminali: FX Carry Trade matrisi, Black-Scholes &amp; Bloomberg OVDV 3D zımni volatilite yüzeyi, TCMB EVDS / TÜİK makro benchmark kıyaslamaları ve Yahoo Finance küresel piyasa verileri.
           </p>
           <div class="mt-6 flex flex-wrap items-center gap-3">
-            <a href="#market-overview" class="px-5 py-3 rounded-xl bg-quantGreen text-obsidian font-semibold text-sm hover:bg-emerald-400 transition shadow-lg shadow-quantGreen/20">
-              Piyasa &amp; Carry Trade Kokpiti →
-            </a>
-            <a href="#options-lab" class="px-5 py-3 rounded-xl bg-surface border border-borderDark text-white font-semibold text-sm hover:border-quantBlue transition">
-              Opsiyon &amp; 3D Volatilite Yüzeyi
-            </a>
-            <a href="#quant-lab" class="px-5 py-3 rounded-xl bg-surface border border-borderDark text-slate-300 font-semibold text-sm hover:border-quantAmber transition">
-              TCMB EVDS Benchmark
-            </a>
+            <a href="#market-overview" class="px-5 py-3 rounded-xl bg-quantGreen text-obsidian font-semibold text-sm hover:bg-emerald-400 transition">Piyasa &amp; Carry Trade Kokpiti →</a>
+            <a href="#options-lab" class="px-5 py-3 rounded-xl bg-surface border border-borderDark text-white font-semibold text-sm hover:border-quantBlue transition">Opsiyon &amp; 3D Volatilite Yüzeyi</a>
+            <a href="#quant-lab" class="px-5 py-3 rounded-xl bg-surface border border-borderDark text-slate-300 font-semibold text-sm hover:border-quantAmber transition">TCMB EVDS Benchmark</a>
           </div>
         </div>
-
         <div class="lg:col-span-4 min-w-0">
           <div class="p-5 rounded-2xl bg-surface/95 border border-borderDark shadow-xl space-y-3 font-mono text-xs">
             <div class="flex items-center justify-between border-b border-borderDark pb-2.5">
-              <span class="text-slate-400">AKTİF MODÜLLER</span>
-              <span class="text-quantGreen font-semibold">6 / 6 ONLINE</span>
+              <span class="text-slate-400">VERİ KAYNAKLARI</span>
+              <span class="text-quantGreen font-semibold">AKTİF</span>
             </div>
-            <div class="flex justify-between"><span class="text-slate-400">FX Carry &amp; UIP Motoru</span><span class="text-white">8 Parite / Senaryo</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Türev Fiyatlama</span><span class="text-quantBlue">BSM + CRR Binomial</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Volatilite Yüzeyi</span><span class="text-quantGreen">Bloomberg OVDV 3D</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Makro Veri Seti</span><span class="text-quantAmber">17 EVDS &amp; TÜİK Serisi</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Araştırma &amp; PPK</span><span class="text-slate-200">Analist Notları</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">TCMB EVDS &amp; FX</span><span class="text-white">8 FX / 17 Makro</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Yahoo Finance</span><span class="text-quantBlue">12 Global + BIST 100</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Otomasyon</span><span class="text-quantAmber">3 Günde 1 (GitHub)</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 02 // GLOBAL & TURKEY MARKET OVERVIEW + FX CARRY TRADE -->
+  <!-- 02 // MARKET OVERVIEW & CARRY TRADE -->
   <section id="market-overview" class="scroll-mt-28 py-14 border-b border-borderDark">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-      <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-l-4 border-quantGreen pl-4">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-quantGreen/10 border border-quantGreen/30 text-quantGreen font-mono text-xs font-semibold mb-2">
-            02 // PİYASA KOKPİTİ &amp; FX CARRY TRADE MATRİSİ
-          </span>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-quantGreen/10 border border-quantGreen/30 text-quantGreen font-mono text-xs font-semibold mb-2">02 // PİYASA KOKPİTİ &amp; FX CARRY TRADE MATRİSİ</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Global &amp; Turkey Market Overview</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Kaynak: TCMB EVDS, Borsa İstanbul, Küresel Tahvil &amp; Döviz Piyasaları</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Kaynak: TCMB EVDS API &amp; Yahoo Finance (data.json)</p>
         </div>
-        <button onclick="syncLiveFxRates(true)" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-surface border border-borderDark hover:border-quantGreen text-xs font-mono text-slate-200 transition">
-          Canlı Kur Senkronize Et ↻
-        </button>
+        <button onclick="syncLiveFxRates(true)" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-surface border border-borderDark hover:border-quantGreen text-xs font-mono text-slate-200 transition">Canlı Kur Senkronize Et ↻</button>
       </div>
 
-      <!-- FX CARRY TRADE MATRIX & BENCHMARK CALCULATOR -->
+      <!-- CARRY TRADE -->
       <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark shadow-xl space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-borderDark pb-4">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-quantAmber/15 text-quantAmber font-mono text-[11px] font-semibold">FRM CARRY ENGINE</span>
-              <h3 class="text-lg font-bold text-white">Majör Döviz Kurları &amp; TRY Carry Trade Tablosu</h3>
-            </div>
-            <p class="text-xs text-slate-400 mt-1">
-              Korunmasız Faiz Paritesi (UIP) sapması altında yıllıklandırılmış net getiri, başabaş kuru ve parite benchmark kıyaslaması.
-            </p>
+            <span class="px-2 py-0.5 rounded bg-quantAmber/15 text-quantAmber font-mono text-[11px] font-semibold">FRM CARRY ENGINE</span>
+            <h3 class="text-lg font-bold text-white mt-1">Majör Döviz Kurları &amp; TRY Carry Trade Tablosu</h3>
           </div>
-
-          <!-- Simplified User-Friendly Controls -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:w-auto">
             <div>
               <label class="block text-[11px] font-mono text-slate-400 mb-1">Ana Döviz Paritesi</label>
-              <select id="carryPrimaryPair" onchange="renderCarryTradeModule()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-mono text-white focus:outline-none focus:border-quantGreen"></select>
+              <select id="carryPrimaryPair" onchange="renderCarryTradeModule()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-mono text-white"></select>
             </div>
             <div>
               <label class="block text-[11px] font-mono text-slate-400 mb-1">Benchmark Parite</label>
-              <select id="carryBenchmarkPair" onchange="renderCarryTradeModule()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-mono text-white focus:outline-none focus:border-quantAmber"></select>
+              <select id="carryBenchmarkPair" onchange="renderCarryTradeModule()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-mono text-white"></select>
             </div>
             <div>
               <label class="block text-[11px] font-mono text-slate-400 mb-1">Vade Sonu Kur Senaryosu</label>
-              <select id="carryScenarioSelect" onchange="renderCarryTradeModule()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-mono text-white focus:outline-none focus:border-quantBlue">
+              <select id="carryScenarioSelect" onchange="renderCarryTradeModule()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-mono text-white">
                 <option value="flat">Kur Sabit Kalırsa (Spot = S₀)</option>
                 <option value="base" selected>Baz Piyasa Beklentisi</option>
                 <option value="dep5">Hedef Para %5 Değer Kaybederse</option>
@@ -245,11 +193,7 @@
             </div>
           </div>
         </div>
-
-        <!-- Benchmark Comparison Summary Cards -->
         <div id="carryBenchmarkCards" class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono"></div>
-
-        <!-- Carry Trade Table -->
         <div class="overflow-x-auto rounded-xl border border-borderDark">
           <table class="w-full text-left border-collapse font-mono text-xs">
             <thead>
@@ -265,50 +209,25 @@
             <tbody id="carryTableBody" class="divide-y divide-borderDark/70 bg-obsidian/40"></tbody>
           </table>
         </div>
-
-        <!-- Mathematical Formula & Analyst Commentary -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
-          <div class="lg:col-span-5 p-4 rounded-xl bg-obsidian border border-borderDark space-y-2">
-            <div class="text-[11px] font-mono text-quantBlue uppercase font-semibold">FRM Carry Trade Getiri &amp; Başabaş Formülü</div>
-            <div class="text-xs text-slate-300 overflow-x-auto py-1">
-              $$\text{Net Getiri} = (1 + r_T)\times\left(\frac{S_1}{S_0}\right) - (1 + r_F)$$
-              $$S_{\text{breakeven}} = S_0 \times \left(\frac{1 + r_F}{1 + r_T}\right)$$
-            </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              <strong>FRM Risk Notu:</strong> Carry trade getirileri <em>negatif çarpıklık (negative skewness)</em> ve <em>yüksek basıklık (leptokurtic fat tails)</em> sergiler; VIX sıçradığında pozisyonlar hızla çözülür (unwind).
-            </p>
-          </div>
-
-          <div class="lg:col-span-7 p-4 rounded-xl bg-obsidian border border-quantGreen/30 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono text-quantGreen uppercase font-semibold">CensoredQuant Analist Yorumu // Carry &amp; Kur Dengesi</span>
-              <span class="text-[10px] font-mono text-slate-500">Güncel Değerlendirme</span>
-            </div>
-            <p id="carryCommentaryDisplay" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
-          </div>
-        </div>
       </div>
 
-      <!-- SYMMETRICAL 12-CARD TURKEY & GLOBAL MARKET GRIDS -->
+      <!-- 12-CARD GRIDS -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Left: Türkiye Makro & Finansal Göstergeler -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark space-y-4 min-w-0">
+        <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark space-y-4">
           <div class="flex items-center justify-between border-b border-borderDark pb-3">
             <div>
               <h3 class="text-base font-bold text-white">Türkiye Makro &amp; Finansal Göstergeler</h3>
-              <p class="text-[11px] text-slate-400">Tıklayarak ilgili seriyi EVDS Benchmark grafiğinde açın ↗</p>
+              <p class="text-[11px] text-slate-400">BIST 100 (Yahoo Finance) &amp; TCMB EVDS göstergeleri</p>
             </div>
             <span class="px-2.5 py-1 rounded bg-quantRed/15 text-quantRed font-mono text-[11px]">TR DESK</span>
           </div>
           <div id="turkeyMarketGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
         </div>
-
-        <!-- Right: Küresel Endeksler & Volatilite -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark space-y-4 min-w-0">
+        <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark space-y-4">
           <div class="flex items-center justify-between border-b border-borderDark pb-3">
             <div>
               <h3 class="text-base font-bold text-white">Küresel Endeksler, Tahvil &amp; Volatilite</h3>
-              <p class="text-[11px] text-slate-400">Küresel risk iştahı ve fonlama maliyeti göstergeleri</p>
+              <p class="text-[11px] text-slate-400">Yahoo Finance üzerinden otomatik güncellenir</p>
             </div>
             <span class="px-2.5 py-1 rounded bg-quantBlue/15 text-quantBlue font-mono text-[11px]">GLOBAL DESK</span>
           </div>
@@ -318,306 +237,61 @@
     </div>
   </section>
 
-  <!-- 03 // DERIVATIVES PRICING, BLOOMBERG 3D VOLATILITY SURFACE & 7-MODULE QUANT SUITE -->
+  <!-- 03 // OPTIONS LAB -->
   <section id="options-lab" class="scroll-mt-28 py-14 border-b border-borderDark">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-      <!-- Section Header -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
       <div class="border-l-4 border-quantBlue pl-4">
-        <span class="inline-block px-2.5 py-1 rounded-md bg-quantBlue/10 border border-quantBlue/30 text-quantBlue font-mono text-xs font-semibold mb-2">
-          03 // TÜREV FİYATLAMA &amp; BLOOMBERG OVDV VOLATİLİTE YÜZEYİ
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Black-Scholes-Merton, CRR Binomial &amp; 3D Implied Volatility</h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">Avrupa &amp; Amerikan opsiyon fiyatlaması, Greeks duyarlılıkları, vade sonu payoff analizi ve etkileşimli 3D volatilite yüzeyi.</p>
+        <span class="inline-block px-2.5 py-1 rounded-md bg-quantBlue/10 border border-quantBlue/30 text-quantBlue font-mono text-xs font-semibold mb-2">03 // BLACK-SCHOLES-MERTON OPSİYON HESAPLAYICI</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Türev Fiyatlama &amp; Greeks Analizi</h2>
       </div>
-
-      <!-- Black-Scholes & Binomial Calculator + Payoff Chart -->
-      <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark shadow-xl space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borderDark pb-4">
-          <h3 class="text-lg font-bold text-white">Black-Scholes-Merton &amp; CRR Binomial Opsiyon Hesaplayıcı</h3>
-          <button onclick="calculateOptionBlackScholes(true)" class="px-5 py-2.5 rounded-xl bg-quantGreen text-obsidian font-mono font-bold text-xs hover:bg-emerald-400 transition shadow-lg shadow-quantGreen/20">
-            Calculate (Hesapla) ▶
-          </button>
-        </div>
-
-        <!-- Inputs Row -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
-          <div>
-            <label class="block text-slate-400 text-[11px] mb-1">Spot Fiyat (S)</label>
-            <input id="optSpot" type="number" step="0.5" value="100" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white focus:border-quantGreen focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-slate-400 text-[11px] mb-1">Kullanım Fiyatı (K)</label>
-            <input id="optStrike" type="number" step="0.5" value="100" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white focus:border-quantGreen focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-slate-400 text-[11px] mb-1">Vade (T - Yıl)</label>
-            <input id="optMaturity" type="number" step="0.05" value="0.5" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white focus:border-quantGreen focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-slate-400 text-[11px] mb-1">Risksız Faiz (r %)</label>
-            <input id="optRate" type="number" step="0.5" value="42.5" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white focus:border-quantGreen focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-slate-400 text-[11px] mb-1">Volatilite (σ %)</label>
-            <input id="optVol" type="number" step="0.5" value="28.0" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white focus:border-quantGreen focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-slate-400 text-[11px] mb-1">Temettü Verimi (q %)</label>
-            <input id="optDiv" type="number" step="0.5" value="2.0" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white focus:border-quantGreen focus:outline-none" />
-          </div>
-        </div>
-
-        <!-- Analytical d1, d2 Strip -->
-        <div id="bsmAnalyticalStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 p-3.5 rounded-xl bg-obsidian border border-borderDark font-mono text-xs"></div>
-
-        <!-- Call & Put Cards -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 font-mono">
-          <!-- CALL -->
-          <div class="p-4 rounded-xl bg-obsidian border border-quantGreen/40 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-quantGreen uppercase">CALL OPSİYONU (ALIM)</span>
-              <span class="text-[11px] text-slate-400">Avrupa BSM vs Amerikan CRR</span>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="p-3 rounded-lg bg-surface">
-                <span class="text-[10px] text-slate-400 block">BSM Teorik Fiyat</span>
-                <strong id="callBsmPrice" class="text-xl text-quantGreen">--</strong>
-              </div>
-              <div class="p-3 rounded-lg bg-surface">
-                <span class="text-[10px] text-slate-400 block">CRR Binomial (N=100)</span>
-                <strong id="callBinPrice" class="text-xl text-white">--</strong>
-              </div>
-            </div>
-            <div id="callGreeksRow" class="grid grid-cols-5 gap-2 text-[11px] text-center pt-1 border-t border-borderDark"></div>
-          </div>
-
-          <!-- PUT -->
-          <div class="p-4 rounded-xl bg-obsidian border border-quantRed/40 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-quantRed uppercase">PUT OPSİYONU (SATIM)</span>
-              <span class="text-[11px] text-slate-400">Avrupa BSM vs Amerikan CRR</span>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="p-3 rounded-lg bg-surface">
-                <span class="text-[10px] text-slate-400 block">BSM Teorik Fiyat</span>
-                <strong id="putBsmPrice" class="text-xl text-quantRed">--</strong>
-              </div>
-              <div class="p-3 rounded-lg bg-surface">
-                <span class="text-[10px] text-slate-400 block">CRR Binomial (N=100)</span>
-                <strong id="putBinPrice" class="text-xl text-white">--</strong>
-              </div>
-            </div>
-            <div id="putGreeksRow" class="grid grid-cols-5 gap-2 text-[11px] text-center pt-1 border-t border-borderDark"></div>
-          </div>
-        </div>
-
-        <!-- Payoff & BSM Curve Chart -->
-        <div class="p-4 rounded-xl bg-obsidian border border-borderDark space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="text-xs font-mono font-bold text-white uppercase">Vade Sonu Payoff &amp; T=0 Teorik BSM Değer Eğrisi</h4>
-              <p class="text-[11px] text-slate-400">Dayanak varlık fiyatına (S_T) göre içsel değer (payoff) ve zaman değerli BSM eğrisi karşılaştırması</p>
-            </div>
-            <div class="flex items-center gap-2 font-mono text-xs">
-              <button id="payoffSideCallBtn" onclick="setPayoffChartSide('call')" class="px-3 py-1.5 rounded-lg bg-quantGreen text-obsidian font-bold">Call Eğrisi</button>
-              <button id="payoffSidePutBtn" onclick="setPayoffChartSide('put')" class="px-3 py-1.5 rounded-lg bg-surface border border-borderDark text-slate-300">Put Eğrisi</button>
-            </div>
-          </div>
-          <div class="h-64 w-full">
-            <canvas id="optionPayoffChart"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- BLOOMBERG OVDV 3D IMPLIED VOLATILITY SURFACE -->
-      <div class="rounded-2xl bg-black border border-[#4a4a4a] overflow-hidden shadow-2xl">
-        <!-- Bloomberg Terminal Classic Red/Amber Top Header Bar -->
-        <div class="bg-[#7f1d1d] border-b border-black px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 bg-amber-400 text-black font-bold tracking-tight">XU030 Index</span>
-            <span class="text-white/90 text-[11px] hidden sm:inline">90) Asset ▾</span>
-            <span class="text-white/90 text-[11px] hidden sm:inline">91) Actions ▾</span>
-            <span class="text-white/90 text-[11px] hidden md:inline">92) Views ▾</span>
-            <span class="text-amber-300 font-bold ml-1">Volatility Surface</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 text-[11px]">
-            <label class="flex items-center gap-1.5 text-white">
-              <span>ATM Vol:</span>
-              <input id="volAtmSlider" type="range" min="15" max="55" value="28" oninput="updateVolatilitySurface()" class="w-16 sm:w-20 accent-amber-400" />
-              <span id="volAtmVal" class="text-amber-300 w-8 font-bold">28%</span>
-            </label>
-            <label class="flex items-center gap-1.5 text-white">
-              <span>Skew:</span>
-              <input id="volSkewSlider" type="range" min="-25" max="35" value="16" oninput="updateVolatilitySurface()" class="w-16 sm:w-20 accent-amber-400" />
-              <span id="volSkewVal" class="text-amber-300 w-8 font-bold">+16</span>
-            </label>
-            <label class="flex items-center gap-1.5 text-white">
-              <span>Smile:</span>
-              <input id="volSmileSlider" type="range" min="5" max="40" value="18" oninput="updateVolatilitySurface()" class="w-16 sm:w-20 accent-amber-400" />
-              <span id="volSmileVal" class="text-amber-300 w-7 font-bold">18</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Bloomberg OVDV Sub-Tab Strip -->
-        <div class="bg-[#181818] border-b border-[#333] px-2 py-1 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            <button type="button" id="ovdvTabTable" onclick="setOvdvTab('table')" class="px-2.5 py-0.5 bg-[#2a2a2a] text-slate-300 border border-[#444] hover:bg-[#3a3a3a] transition cursor-pointer">1) Vol Table</button>
-            <button type="button" id="ovdvTabSurface" onclick="setOvdvTab('surface')" class="px-2.5 py-0.5 bg-amber-400 text-black font-bold border border-amber-300 transition cursor-pointer">2) 3D Surface</button>
-            <button type="button" id="ovdvTabTerm" onclick="setOvdvTab('term')" class="px-2.5 py-0.5 bg-[#2a2a2a] text-slate-300 border border-[#444] hover:bg-[#3a3a3a] transition cursor-pointer">3) Term</button>
-            <button type="button" id="ovdvTabSkew" onclick="setOvdvTab('skew')" class="px-2.5 py-0.5 bg-[#2a2a2a] text-slate-300 border border-[#444] hover:bg-[#3a3a3a] transition cursor-pointer">4) Skew</button>
-          </div>
-          <div class="flex items-center gap-2 text-[10px] text-amber-300">
-            <span class="px-2 py-0.5 bg-black border border-[#444]">Mid</span>
-            <span class="px-2 py-0.5 bg-black border border-[#444] text-slate-300">Moneyness</span>
-          </div>
-        </div>
-
-        <!-- Bloomberg Split Content: Left 3D Surface + Right Term & Skew Slice Charts -->
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left 7 Cols: Interactive 3D Canvas -->
-          <div id="ovdvLeftPanel" class="lg:col-span-7 relative bg-black border-b lg:border-b-0 lg:border-r border-[#333] p-2">
-            <!-- Classic Bloomberg Action Toolbar: Rotate, Pan, Zoom, Flat, Copy Image, Reset -->
-            <div id="ovdvSurfaceToolbar" class="flex flex-wrap items-center justify-between gap-1.5 px-1 pb-2 border-b border-[#262626] mb-1 font-mono text-[10px]">
-              <div class="flex flex-wrap items-center gap-1">
-                <button type="button" id="bbModeRotate" onclick="setVolSurfaceMode('rotate')" class="px-2.5 py-1 bg-[#2563eb] text-white font-bold border border-[#3b82f6] transition">Rotate</button>
-                <button type="button" id="bbModePan" onclick="setVolSurfaceMode('pan')" class="px-2.5 py-1 bg-[#262626] text-slate-300 border border-[#444] hover:bg-[#333] transition">Pan</button>
-                <button type="button" id="bbModeZoom" onclick="setVolSurfaceMode('zoom')" class="px-2.5 py-1 bg-[#262626] text-slate-300 border border-[#444] hover:bg-[#333] transition">Zoom</button>
-                <button type="button" id="bbModeFlat" onclick="setVolSurfaceFlat()" class="px-2.5 py-1 bg-[#262626] text-slate-300 border border-[#444] hover:bg-[#333] transition">Flat</button>
-                <button type="button" onclick="copyVolSurfaceImage()" class="px-2.5 py-1 bg-[#262626] text-amber-300 border border-[#444] hover:bg-[#333] transition">Copy Image</button>
-              </div>
-              <button type="button" onclick="resetVolSurfaceView()" class="px-2.5 py-1 bg-amber-500/20 border border-amber-500/50 text-amber-300 hover:bg-amber-500 hover:text-black transition">
-                Reset View
-              </button>
-            </div>
-            <div id="ovdvSurfaceWrap" class="w-full h-[360px] sm:h-[410px]">
-              <canvas id="volSurface3DCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
-            </div>
-            <!-- 1) Vol Table Matrix Container (Hidden unless 'table' tab is active) -->
-            <div id="ovdvTableWrap" class="hidden w-full h-[390px] overflow-auto bg-black p-2 font-mono text-[11px]"></div>
-          </div>
-
-          <!-- Right 5 Cols: Volatility vs Term & Moneyness Skew Charts -->
-          <div id="ovdvRightPanel" class="lg:col-span-5 bg-[#0b0e14] p-3 flex flex-col justify-between gap-4 font-mono">
-            <!-- Top Slice: Volatility vs Term -->
-            <div id="ovdvTermCard" class="border border-slate-800 bg-black p-2.5">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-bold text-white">Volatility vs Term</span>
-                <select id="sliceMoneynessSelect" onchange="updateVolatilitySurface()" class="bg-amber-500 text-black font-bold text-[11px] px-2 py-0.5">
-                  <option value="0">Moneyness 80.0%</option>
-                  <option value="2">Moneyness 90.0%</option>
-                  <option value="4" selected>Moneyness 100.0%</option>
-                  <option value="6">Moneyness 110.0%</option>
-                  <option value="8">Moneyness 120.0%</option>
-                </select>
-              </div>
-              <div id="ovdvTermChartWrap" class="h-40 w-full">
-                <canvas id="volTermSliceChart"></canvas>
-              </div>
-            </div>
-
-            <!-- Bottom Slice: Moneyness Skew -->
-            <div id="ovdvSkewCard" class="border border-slate-800 bg-black p-2.5">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-bold text-white">Moneyness Skew</span>
-                <select id="sliceTermSelect" onchange="updateVolatilitySurface()" class="bg-amber-500 text-black font-bold text-[11px] px-2 py-0.5">
-                  <option value="0" selected>Term 1M</option>
-                  <option value="1">Term 2M</option>
-                  <option value="2">Term 3M</option>
-                  <option value="3">Term 6M</option>
-                  <option value="4">Term 9M</option>
-                  <option value="5">Term 1Y</option>
-                  <option value="6">Term 2Y</option>
-                </select>
-              </div>
-              <div id="ovdvSkewChartWrap" class="h-40 w-full">
-                <canvas id="volSkewSliceChart"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 7-MODULE QUANTITATIVE DERIVATIVES SUITE -->
       <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borderDark pb-4">
-          <div>
-            <span class="text-[11px] font-mono text-quantGreen uppercase">7-MODÜLLÜ KANTİTATİF TÜREV LABORATUVARI</span>
-            <h3 class="text-lg font-bold text-white">Dupire Local Vol, İkinci Derece Greeks, Spread Stratejileri, VaR/ES &amp; GEX</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
+          <div><label class="block text-slate-400 text-[11px] mb-1">Spot (S)</label><input id="optSpot" type="number" step="0.5" value="100" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white" /></div>
+          <div><label class="block text-slate-400 text-[11px] mb-1">Kullanım (K)</label><input id="optStrike" type="number" step="0.5" value="100" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white" /></div>
+          <div><label class="block text-slate-400 text-[11px] mb-1">Vade (T)</label><input id="optMaturity" type="number" step="0.05" value="0.5" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white" /></div>
+          <div><label class="block text-slate-400 text-[11px] mb-1">Faiz (r %)</label><input id="optRate" type="number" step="0.5" value="42.5" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white" /></div>
+          <div><label class="block text-slate-400 text-[11px] mb-1">Vol (σ %)</label><input id="optVol" type="number" step="0.5" value="28.0" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white" /></div>
+          <div><label class="block text-slate-400 text-[11px] mb-1">Temettü (q %)</label><input id="optDiv" type="number" step="0.5" value="2.0" oninput="calculateOptionBlackScholes()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-white" /></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono">
+          <div class="p-4 rounded-xl bg-obsidian border border-quantGreen/40">
+            <span class="text-xs font-bold text-quantGreen">CALL OPSİYONU</span>
+            <div class="text-2xl font-bold text-white mt-1" id="callBsmPrice">--</div>
+            <div id="callGreeksRow" class="grid grid-cols-5 gap-2 text-[11px] text-center pt-3 mt-2 border-t border-borderDark"></div>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian border border-quantRed/40">
+            <span class="text-xs font-bold text-quantRed">PUT OPSİYONU</span>
+            <div class="text-2xl font-bold text-white mt-1" id="putBsmPrice">--</div>
+            <div id="putGreeksRow" class="grid grid-cols-5 gap-2 text-[11px] text-center pt-3 mt-2 border-t border-borderDark"></div>
           </div>
         </div>
-
-        <!-- Module Tabs -->
-        <div id="quantSuiteTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 font-mono text-xs">
-          <button data-qtab="dupire" class="qsuite-tab px-3.5 py-2 rounded-xl bg-quantGreen text-obsidian font-bold whitespace-nowrap">1. Dupire Local Vol</button>
-          <button data-qtab="greeks2" class="qsuite-tab px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300 whitespace-nowrap">2. Vanna &amp; Vomma</button>
-          <button data-qtab="strategies" class="qsuite-tab px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300 whitespace-nowrap">3. Opsiyon Spreadleri</button>
-          <button data-qtab="risk" class="qsuite-tab px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300 whitespace-nowrap">4. VaR &amp; Expected Shortfall</button>
-          <button data-qtab="gex" class="qsuite-tab px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300 whitespace-nowrap">5. Dealer Gamma (GEX)</button>
-        </div>
-
-        <div id="quantSuiteContent" class="p-4 rounded-xl bg-obsidian border border-borderDark"></div>
       </div>
     </div>
   </section>
 
-  <!-- 04 // TCMB EVDS & TÜİK MACRO BENCHMARK LABORATORY -->
+  <!-- 04 // TCMB EVDS MACRO BENCHMARK -->
   <section id="quant-lab" class="scroll-mt-28 py-14 border-b border-borderDark">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
       <div class="border-l-4 border-quantAmber pl-4">
-        <span class="inline-block px-2.5 py-1 rounded-md bg-quantAmber/10 border border-quantAmber/30 text-quantAmber font-mono text-xs font-semibold mb-2">
-          04 // TCMB EVDS &amp; TÜİK MAKRO VERİ LABORATUVARI
-        </span>
+        <span class="inline-block px-2.5 py-1 rounded-md bg-quantAmber/10 border border-quantAmber/30 text-quantAmber font-mono text-xs font-semibold mb-2">04 // TCMB EVDS &amp; TÜİK MAKRO VERİ LABORATUVARI</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">17 Makro &amp; Parasal Gösterge Benchmark Terminali</h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-          Enflasyon, rezervler, KKM, M1/M2/M3 para arzı, krediler, politika faizi ve tahvil getiri eğrisi göstergelerini çift eksen veya Baz=100 ölçeğinde kıyaslayın.
-        </p>
       </div>
-
-      <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark shadow-xl space-y-6">
-        <!-- Category Filter Pills & Quick Presets -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borderDark pb-4">
-          <div id="macroCategoryFilters" class="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <button onclick="setMacroCategory('all')" data-mcat="all" class="mcat-btn px-3 py-1.5 rounded-lg bg-quantGreen text-obsidian font-bold">Tümü (17)</button>
-            <button onclick="setMacroCategory('inflation')" data-mcat="inflation" class="mcat-btn px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-slate-300">Enflasyon &amp; Beklentiler</button>
-            <button onclick="setMacroCategory('reserves')" data-mcat="reserves" class="mcat-btn px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-slate-300">Rezervler &amp; KKM</button>
-            <button onclick="setMacroCategory('money')" data-mcat="money" class="mcat-btn px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-slate-300">Para Arzı &amp; Bankacılık</button>
-            <button onclick="setMacroCategory('rates')" data-mcat="rates" class="mcat-btn px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-slate-300">Faizler &amp; Getiri Eğrisi</button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-            <span class="text-slate-400">Hızlı Kıyas:</span>
-            <button onclick="applyMacroPreset('net_reserves', 'cpi_mom')" class="px-2.5 py-1 rounded bg-obsidian border border-borderDark text-slate-200 hover:border-quantGreen">Net Rezerv vs TÜFE</button>
-            <button onclick="applyMacroPreset('m2_supply', 'bank_loans')" class="px-2.5 py-1 rounded bg-obsidian border border-borderDark text-slate-200 hover:border-quantGreen">M2 vs Krediler</button>
-            <button onclick="applyMacroPreset('policy_rate', 'bond_10y')" class="px-2.5 py-1 rounded bg-obsidian border border-borderDark text-slate-200 hover:border-quantGreen">Politika Faizi vs 10Y</button>
-          </div>
-        </div>
-
-        <!-- Primary vs Benchmark Selector Bar -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end font-mono text-xs">
-          <div class="lg:col-span-4">
+          <div class="lg:col-span-5">
             <label class="block text-quantGreen text-[11px] mb-1">1. Ana Gösterge (Sol Eksen)</label>
-            <select id="macroPrimarySelect" onchange="renderMacroBenchmark()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white focus:border-quantGreen focus:outline-none"></select>
+            <select id="macroPrimarySelect" onchange="renderMacroBenchmark()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white"></select>
           </div>
-          <div class="lg:col-span-1 flex justify-center">
-            <button onclick="swapMacroSeries()" title="Göstergeleri Yer Değiştir" class="px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark hover:border-quantBlue text-slate-200">
-              ⇄
-            </button>
-          </div>
-          <div class="lg:col-span-4">
+          <div class="lg:col-span-5">
             <label class="block text-quantAmber text-[11px] mb-1">2. Benchmark Gösterge (Sağ Eksen)</label>
-            <select id="macroSecondarySelect" onchange="renderMacroBenchmark()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white focus:border-quantAmber focus:outline-none"></select>
+            <select id="macroSecondarySelect" onchange="renderMacroBenchmark()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white"></select>
           </div>
-          <div class="lg:col-span-3 flex items-center gap-2">
-            <button id="scaleDualBtn" onclick="setMacroScaleMode('dual')" class="flex-1 py-2.5 px-3 rounded-xl bg-quantBlue text-obsidian font-bold text-[11px]">Çift Eksen (Birim)</button>
-            <button id="scaleNormBtn" onclick="setMacroScaleMode('normalized')" class="flex-1 py-2.5 px-3 rounded-xl bg-obsidian border border-borderDark text-slate-300 text-[11px]">Baz = 100</button>
+          <div class="lg:col-span-2 flex gap-2">
+            <button id="scaleDualBtn" onclick="setMacroScaleMode('dual')" class="flex-1 py-2.5 rounded-xl bg-quantBlue text-obsidian font-bold text-[11px]">Çift</button>
+            <button id="scaleNormBtn" onclick="setMacroScaleMode('normalized')" class="flex-1 py-2.5 rounded-xl bg-obsidian border border-borderDark text-slate-300 text-[11px]">Baz=100</button>
           </div>
         </div>
-
-        <!-- Summary & Pearson Correlation Cards -->
         <div id="macroSummaryCards" class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono"></div>
-
-        <!-- Main Benchmark Chart -->
         <div class="p-4 rounded-xl bg-obsidian border border-borderDark h-80 sm:h-96">
           <canvas id="macroBenchmarkChart"></canvas>
         </div>
@@ -625,400 +299,15 @@
     </div>
   </section>
 
-  <!-- 05 // RESEARCH NOTES & TCMB PPK DECISIONS -->
-  <section id="research-notes" class="scroll-mt-28 py-14 border-b border-borderDark">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-      <div class="border-l-4 border-quantGreen pl-4">
-        <span class="inline-block px-2.5 py-1 rounded-md bg-quantGreen/10 border border-quantGreen/30 text-quantGreen font-mono text-xs font-semibold mb-2">
-          05 // ARAŞTIRMA NOTLARI, BÜLTENLER &amp; TCMB PPK ANALİZLERİ
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Kantitatif Araştırma Bültenleri &amp; Para Politikası</h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">Türev opsiyonlar, Türkiye piyasaları, küresel makro rejimler ve TCMB PPK karar metni analizleri.</p>
-      </div>
-
-      <!-- Category Filter Tabs for Research Notes -->
-      <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-        <button onclick="filterArticles('Tümü')" data-artcat="Tümü" class="artcat-btn px-3.5 py-2 rounded-xl bg-quantGreen text-obsidian font-bold">Tümü</button>
-        <button onclick="filterArticles('Türev opsiyon')" data-artcat="Türev opsiyon" class="artcat-btn px-3.5 py-2 rounded-xl bg-surface border border-borderDark text-slate-300">Türev opsiyon</button>
-        <button onclick="filterArticles('Türkiye piyasa')" data-artcat="Türkiye piyasa" class="artcat-btn px-3.5 py-2 rounded-xl bg-surface border border-borderDark text-slate-300">Türkiye piyasa</button>
-        <button onclick="filterArticles('Global')" data-artcat="Global" class="artcat-btn px-3.5 py-2 rounded-xl bg-surface border border-borderDark text-slate-300">Global</button>
-        <button onclick="filterArticles('Risk analiz')" data-artcat="Risk analiz" class="artcat-btn px-3.5 py-2 rounded-xl bg-surface border border-borderDark text-slate-300">Risk analiz</button>
-        <button onclick="filterArticles('Genel araştırma')" data-artcat="Genel araştırma" class="artcat-btn px-3.5 py-2 rounded-xl bg-surface border border-borderDark text-slate-300">Genel araştırma</button>
-      </div>
-
-      <!-- Articles Grid -->
-      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-      <!-- TCMB PPK Decisions Section (Read-Only for Visitors) -->
-      <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-borderDark space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borderDark pb-4">
-          <div>
-            <span class="text-[11px] font-mono text-quantAmber uppercase">TCMB PARA POLİTİKASI KURULU (PPK)</span>
-            <h3 class="text-lg font-bold text-white">PPK Karar Metinleri &amp; Kantitatif Değerlendirme</h3>
-          </div>
-          <div class="flex items-center gap-2">
-            <select id="ppkPeriodSelect" onchange="renderPpkSection()" class="px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-mono text-white focus:outline-none focus:border-quantAmber"></select>
-            <button onclick="shareActivePpk()" class="px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark hover:border-quantGreen text-xs font-mono text-slate-200">
-              Paylaş ↗
-            </button>
-          </div>
-        </div>
-        <div id="ppkContentDisplay"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 // YOUTUBE VIDEO LAB -->
-  <section id="video-lab" class="scroll-mt-28 py-14 border-b border-borderDark">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-l-4 border-quantRed pl-4">
-        <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-quantRed/10 border border-quantRed/30 text-quantRed font-mono text-xs font-semibold mb-2">
-            06 // CENSOREDQUANT YOUTUBE VIDEO LAB
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Opsiyon Stratejileri &amp; Kantitatif Finans Dersleri</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Bull, Bear, Butterfly, Calendar, Diagonal &amp; Box Spread stratejileri ve türev matematiği video serisi.</p>
-        </div>
-        <a href="https://www.youtube.com/@CensoredQuant" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-quantRed text-white font-mono text-xs font-bold hover:bg-red-500 transition">
-          YouTube Kanalına Abone Ol ↗
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Main Video Player -->
-        <div class="lg:col-span-8 p-4 rounded-2xl bg-surface border border-borderDark space-y-3">
-          <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-borderDark">
-            <iframe
-              id="youtubeMainPlayer"
-              class="w-full h-full"
-              src="https://www.youtube-nocookie.com/embed/k_6Wq8TXRNw"
-              title="CensoredQuant YouTube Dersi"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div>
-              <h3 id="activeVideoTitle" class="text-base font-bold text-white">Opsiyon Spread Stratejileri &amp; Payoff Matematiği</h3>
-              <p id="activeVideoDesc" class="text-xs text-slate-400 mt-0.5">CensoredQuant — Kurumsal türev fiyatlama ve opsiyon kombinasyonları eğitimi.</p>
-            </div>
-            <span id="activeVideoTag" class="px-2.5 py-1 rounded bg-quantRed/15 text-quantRed font-mono text-[11px]">BÖLÜM 01</span>
-          </div>
-        </div>
-
-        <!-- Playlist Selector -->
-        <div class="lg:col-span-4 space-y-3">
-          <button onclick="selectVideoLecture('k_6Wq8TXRNw', 0, 'BÖLÜM 01', 'Opsiyon Spread Stratejileri & Payoff Matematiği', 'Bull, Bear ve dikey opsiyon spreadlerinin kâr/zarar denklemleri ve başabaş noktaları.')" class="w-full text-left p-4 rounded-2xl bg-surface border border-quantGreen/50 hover:border-quantGreen transition space-y-1">
-            <div class="flex items-center justify-between font-mono text-[11px]">
-              <span class="text-quantGreen font-bold">BÖLÜM 01 • TAM DERS</span>
-              <span class="text-slate-400">▶ Oynat</span>
-            </div>
-            <div class="text-sm font-bold text-white">Opsiyon Spread Stratejileri &amp; Payoff Matematiği</div>
-            <p class="text-xs text-slate-400">Dikey spread yapıları, delta-vega dengesi ve risk sınırları.</p>
-          </button>
-
-          <button onclick="selectVideoLecture('J9xjW4w8izU', 362, 'BÖLÜM 02', 'Volatilite Eğrisi, Skew & İleri Opsiyon Yapıları (06:02)', 'Zımni volatilite gülümsemesi (smile) ve vade yapısı (term structure) uygulamaları.')" class="w-full text-left p-4 rounded-2xl bg-surface border border-borderDark hover:border-quantBlue transition space-y-1">
-            <div class="flex items-center justify-between font-mono text-[11px]">
-              <span class="text-quantBlue font-bold">BÖLÜM 02 • 06:02 BAŞLANGIÇ</span>
-              <span class="text-slate-400">▶ Oynat</span>
-            </div>
-            <div class="text-sm font-bold text-white">Volatilite Eğrisi, Skew &amp; İleri Opsiyon Yapıları</div>
-            <p class="text-xs text-slate-400">Butterfly, Calendar ve Diagonal spreadlerde volatilite duyarlılığı.</p>
-          </button>
-
-          <button onclick="selectVideoLecture('GFT-QnRJ4-o', 719, 'BÖLÜM 03', 'Kantitatif Risk Yönetimi & Türev Portföy Analizi (11:59)', 'Portföy Greeks yönetimi, kuyruk riski ve kurumsal korunma mekanizmaları.')" class="w-full text-left p-4 rounded-2xl bg-surface border border-borderDark hover:border-quantAmber transition space-y-1">
-            <div class="flex items-center justify-between font-mono text-[11px]">
-              <span class="text-quantAmber font-bold">BÖLÜM 03 • 11:59 BAŞLANGIÇ</span>
-              <span class="text-slate-400">▶ Oynat</span>
-            </div>
-            <div class="text-sm font-bold text-white">Kantitatif Risk Yönetimi &amp; Türev Portföy Analizi</div>
-            <p class="text-xs text-slate-400">Box spread arbitrajı, VaR/ES ve dinamik delta hedging.</p>
-          </button>
-
-          <button onclick="selectVideoLecture('GFT-QnRJ4-o', 0, 'BÖLÜM 04', 'Türev Portföy Analizi — Tam Ders Başlangıcı', 'Dersin başlangıcından itibaren tüm kantitatif modelleme adımları.')" class="w-full text-left p-4 rounded-2xl bg-surface border border-borderDark hover:border-slate-500 transition space-y-1">
-            <div class="flex items-center justify-between font-mono text-[11px]">
-              <span class="text-slate-300 font-bold">BÖLÜM 04 • TAM DERS</span>
-              <span class="text-slate-400">▶ Oynat</span>
-            </div>
-            <div class="text-sm font-bold text-white">Türev Portföy Analizi — Tam Ders</div>
-            <p class="text-xs text-slate-400">Teorik altyapıdan uygulamalı hesaplamaya eksiksiz akış.</p>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 // ABOUT FOUNDER -->
-  <section id="about" class="scroll-mt-28 py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="p-6 sm:p-8 rounded-2xl bg-surface border border-borderDark grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-8 space-y-4">
-          <span class="inline-block px-2.5 py-1 rounded-md bg-quantBlue/10 border border-quantBlue/30 text-quantBlue font-mono text-xs font-semibold">
-            07 // FOUNDER &amp; QUANTITATIVE RESEARCHER
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">Ahmet Mahmut Gökkaya</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            İstatistik ve kantitatif finans araştırmacısı; <strong>CensoredQuant</strong> kurucusu. Türev fiyatlama modelleri (Black-Scholes-Merton, CRR Binomial Trees, Local &amp; Stochastic Volatility), portföy risk ölçümü (VaR / Expected Shortfall) ve Türkiye–Küresel makroekonomik veri boru hatları (TCMB EVDS, BIST 30, DİBS getiri eğrisi, 5Y CDS) üzerine çalışmaktadır.
-          </p>
-          <div class="flex flex-wrap gap-2 font-mono text-xs pt-1">
-            <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-quantGreen">Python (pandas, numpy, scipy)</span>
-            <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-quantBlue">R &amp; Zaman Serisi Ekonometrisi</span>
-            <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-quantAmber">SQL &amp; VBA</span>
-            <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-slate-200">FRM Quantitative Risk</span>
-          </div>
-        </div>
-        <div class="lg:col-span-4 flex flex-col gap-3 font-mono text-xs">
-          <a href="https://www.linkedin.com/in/gokkayahmet/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-quantBlue text-obsidian font-bold text-center hover:bg-sky-300 transition">
-            LinkedIn Profili (@gokkayahmet) ↗
-          </a>
-          <a href="https://www.youtube.com/@CensoredQuant" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-obsidian border border-borderDark text-white font-bold text-center hover:border-quantRed transition">
-            YouTube Kanalı (@CensoredQuant) ↗
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- FOOTER -->
   <footer class="border-t border-borderDark bg-obsidian py-8 text-center font-mono text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4">
-      <p>© 2026 CensoredQuant — Ahmet Mahmut Gökkaya. Tüm veriler ve modeller araştırma amaçlıdır, yatırım tavsiyesi niteliği taşımaz.</p>
-    </div>
+    <p>© 2026 CensoredQuant — Ahmet Mahmut Gökkaya. Tüm veriler araştırma amaçlıdır.</p>
   </footer>
 
-  <!-- ARTICLE READER MODAL -->
-  <div id="articleModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="max-w-3xl mx-auto my-8 rounded-2xl bg-surface border border-borderDark shadow-2xl overflow-hidden">
-      <div class="p-5 border-b border-borderDark flex items-center justify-between gap-3">
-        <span id="modalArticleBadge" class="px-2.5 py-1 rounded font-mono text-xs"></span>
-        <div class="flex items-center gap-2">
-          <button onclick="shareCurrentArticle()" class="px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark hover:border-quantGreen text-xs font-mono text-slate-200">
-            Bağlantıyı Paylaş ↗
-          </button>
-          <button onclick="closeArticleModal()" class="px-3 py-1.5 rounded-lg bg-quantRed/20 text-quantRed font-mono text-xs font-bold">
-            Kapat ✕
-          </button>
-        </div>
-      </div>
-      <div class="p-6 space-y-4">
-        <div id="modalArticleDate" class="text-xs font-mono text-slate-400"></div>
-        <h3 id="modalArticleTitle" class="text-xl sm:text-2xl font-bold text-white"></h3>
-        <div id="modalArticleBody" class="text-sm text-slate-300 leading-relaxed space-y-3 whitespace-pre-line"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HIDDEN ADMIN STUDIO MODAL (#panel or Ctrl+Shift+Q) -->
-  <div id="adminStudioModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md p-4 overflow-y-auto">
-    <div class="max-w-4xl mx-auto my-6 rounded-2xl bg-surface border border-quantGreen/40 shadow-2xl overflow-hidden">
-      <!-- Header -->
-      <div class="p-4 sm:p-5 bg-obsidian border-b border-borderDark flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-quantGreen"></span>
-          <h3 class="font-mono font-bold text-white text-sm">CensoredQuant // Gizli İçerik &amp; Araştırma Stüdyosu</h3>
-        </div>
-        <button onclick="closeAdminPanel()" class="px-3 py-1.5 rounded-lg bg-quantRed/20 text-quantRed font-mono text-xs font-bold">
-          Çıkış / Kapat ✕
-        </button>
-      </div>
-
-      <!-- Login Gate -->
-      <div id="adminLoginGate" class="p-8 max-w-md mx-auto text-center space-y-4">
-        <div class="w-12 h-12 rounded-2xl bg-quantGreen/15 border border-quantGreen/40 text-quantGreen font-mono font-bold flex items-center justify-center mx-auto text-lg">
-          🔒
-        </div>
-        <h4 class="text-lg font-bold text-white">Yönetici Doğrulaması</h4>
-        <p class="text-xs text-slate-400">Devam etmek için yönetici PIN şifrenizi girin.</p>
-        <input id="adminPinInput" type="password" placeholder="••••••" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-center font-mono text-lg tracking-widest text-white focus:border-quantGreen focus:outline-none" />
-        <button onclick="verifyAdminPin()" class="w-full py-3 rounded-xl bg-quantGreen text-obsidian font-mono font-bold text-xs hover:bg-emerald-400 transition">
-          Stüdyoya Giriş Yap →
-        </button>
-      </div>
-
-      <!-- Authenticated Studio Workspace -->
-      <div id="adminWorkspace" class="hidden p-5 sm:p-6 space-y-6">
-        <!-- Studio Tabs -->
-        <div class="flex flex-wrap gap-2 border-b border-borderDark pb-3 font-mono text-xs">
-          <button onclick="switchPanelTab('notes')" data-ptab="notes" class="ptab-btn px-3.5 py-2 rounded-xl bg-quantGreen text-obsidian font-bold">1. Araştırma Notu Ekle / Yönet</button>
-          <button onclick="switchPanelTab('ppk')" data-ptab="ppk" class="ptab-btn px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300">2. TCMB PPK &amp; Yorum Ekle</button>
-          <button onclick="switchPanelTab('carry')" data-ptab="carry" class="ptab-btn px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300">3. Carry Trade Yorumu</button>
-          <button onclick="switchPanelTab('export')" data-ptab="export" class="ptab-btn px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300">4. Canlıya Aktar &amp; Şifre</button>
-        </div>
-
-        <!-- TAB 1: Research Notes -->
-        <div id="panelTabNotes" class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-            <div>
-              <label class="block text-slate-400 mb-1">Kategori Seçin</label>
-              <select id="adminNoteCategory" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white">
-                <option value="Türev opsiyon">Türev opsiyon</option>
-                <option value="Türkiye piyasa">Türkiye piyasa</option>
-                <option value="Global">Global</option>
-                <option value="Risk analiz">Risk analiz</option>
-                <option value="Genel araştırma">Genel araştırma</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-slate-400 mb-1">Tarih / Etiket</label>
-              <input id="adminNoteDate" type="text" value="Aralık 2026 • Kantitatif Bülten" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white" />
-            </div>
-          </div>
-          <div class="font-mono text-xs">
-            <label class="block text-slate-400 mb-1">Araştırma Başlığı</label>
-            <input id="adminNoteTitle" type="text" placeholder="Örn: BIST 30 Volatilite Skew ve Gamma Pozisyonlanması" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white" />
-          </div>
-          <div class="font-mono text-xs">
-            <label class="block text-slate-400 mb-1">Kısa Özet (Kart Görünümü)</label>
-            <textarea id="adminNoteSummary" rows="2" placeholder="Kart üzerinde görünecek 2 cümlelik özet..." class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white"></textarea>
-          </div>
-          <div class="font-mono text-xs">
-            <label class="block text-slate-400 mb-1">Detaylı Araştırma Metni</label>
-            <textarea id="adminNoteBody" rows="5" placeholder="Tam analiz metni, formül yorumları ve sonuçlar..." class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white"></textarea>
-          </div>
-          <button onclick="adminAddResearchNote()" class="px-5 py-2.5 rounded-xl bg-quantGreen text-obsidian font-mono font-bold text-xs hover:bg-emerald-400">
-            Araştırma Notunu Yayınla ✓
-          </button>
-
-          <div class="pt-4 border-t border-borderDark">
-            <h5 class="text-xs font-mono text-slate-400 mb-2">Mevcut Araştırma Notları (Sil / Yönet)</h5>
-            <div id="adminNotesList" class="space-y-2 max-h-48 overflow-y-auto"></div>
-          </div>
-        </div>
-
-        <!-- TAB 2: TCMB PPK -->
-        <div id="panelTabPpk" class="hidden space-y-4 font-mono text-xs">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-slate-400 mb-1">PPK Toplantı Dönemi</label>
-              <input id="adminPpkPeriod" type="text" placeholder="Örn: Aralık 2026 PPK" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white" />
-            </div>
-            <div>
-              <label class="block text-slate-400 mb-1">Politika Faizi Kararı</label>
-              <input id="adminPpkRate" type="text" placeholder="Örn: %45.00 (-250 bps)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-slate-400 mb-1">Resmi PPK Karar Metni Özeti</label>
-            <textarea id="adminPpkOfficial" rows="3" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white"></textarea>
-          </div>
-          <div>
-            <label class="block text-slate-400 mb-1">CensoredQuant Analist Değerlendirmesi</label>
-            <textarea id="adminPpkComment" rows="3" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white"></textarea>
-          </div>
-          <button onclick="adminAddPpkEntry()" class="px-5 py-2.5 rounded-xl bg-quantAmber text-obsidian font-bold hover:bg-amber-400">
-            PPK Kararı &amp; Yorumu Yayınla ✓
-          </button>
-        </div>
-
-        <!-- TAB 3: Carry Trade Commentary -->
-        <div id="panelTabCarry" class="hidden space-y-4 font-mono text-xs">
-          <label class="block text-slate-400">Carry Trade Analist Yorumu</label>
-          <textarea id="adminCarryText" rows="5" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderDark text-white"></textarea>
-          <button onclick="adminSaveCarryComment()" class="px-5 py-2.5 rounded-xl bg-quantBlue text-obsidian font-bold hover:bg-sky-300">
-            Yorumu Güncelle ✓
-          </button>
-        </div>
-
-        <!-- TAB 4: Export HTML & Change PIN -->
-        <div id="panelTabExport" class="hidden space-y-5 font-mono text-xs">
-          <div class="p-4 rounded-xl bg-obsidian border border-borderDark space-y-2">
-            <h5 class="text-white font-bold">Canlı Siteye Kalıcı Aktarım</h5>
-            <p class="text-slate-400 leading-relaxed">
-              Eklediğiniz notlar bu tarayıcıda anında görünür. Tüm ziyaretçilerin canlı sitede (GitHub Pages / Vercel / Netlify) görebilmesi için güncel HTML dosyasını indirip sunucunuza yükleyebilirsiniz.
-            </p>
-            <button onclick="downloadUpdatedHtml()" class="px-4 py-2.5 rounded-xl bg-quantGreen text-obsidian font-bold">
-              Güncel index.html Dosyasını İndir ↓
-            </button>
-          </div>
-
-          <div class="p-4 rounded-xl bg-obsidian border border-borderDark space-y-3">
-            <h5 class="text-white font-bold">Yönetici PIN Şifresini Güncelle</h5>
-            <div class="flex gap-2">
-              <input id="adminNewPinInput" type="password" placeholder="Yeni PIN" class="px-3 py-2 rounded-xl bg-surface border border-borderDark text-white" />
-              <button onclick="adminChangePin()" class="px-4 py-2 rounded-xl bg-quantBlue text-obsidian font-bold">Şifreyi Kaydet</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
+  <!-- TOAST -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-surface border border-quantGreen text-xs font-mono text-white shadow-2xl"></div>
 
-  <!-- MAIN APPLICATION ENGINE -->
   <script>
-    // =========================================================================
-    // 1. STORAGE KEYS & DEFAULT DATASETS
-    // =========================================================================
-    const STORAGE_KEYS = {
-      ARTICLES: 'cq_articles_v2',
-      PPK: 'cq_ppk_v2',
-      CARRY_COMMENT: 'cq_carry_comment_v2',
-      PIN_HASH: 'cq_studio_pin_hash_v2'
-    };
-
-    const PIN_SALT = 'CQ_STUDIO_SALT_v1::';
-
-    const DEFAULT_ARTICLES_DATA = [
-      {
-        id: 'art-1',
-        category: 'Türev opsiyon',
-        date: 'Aralık 2026 • Kantitatif Türev Notu',
-        title: 'BIST 30 Opsiyonlarında Volatilite Skew ve Vanna-Volga Dinamikleri',
-        summary: 'OTM Put ve Call kanatlarındaki zımni volatilite asimetrisinin piyasa yapıcı (dealer) gamma pozisyonlanması üzerindeki etkileri.',
-        body: 'BIST 30 vadeli ve opsiyon piyasasında zımni volatilite yüzeyi incelendiğinde, aşağı yönlü kuyruk riskine karşı koruma talebinin OTM Put kanadında belirgin bir skew oluşturduğu gözlenmektedir.\n\nBlack-Scholes sabit volatilite varsayımının ötesine geçmek için Dupire Local Volatility ve Vanna-Volga düzeltmeleri kullanıldığında, özellikle vade sonuna 30 günden az kalan kontratlarda gamma sıkışması (gamma squeeze) eşikleri daha hassas biçimde tespit edilebilmektedir.'
-      },
-      {
-        id: 'art-2',
-        category: 'Türkiye piyasa',
-        date: 'Aralık 2026 • Makro & Tahvil Masası',
-        title: 'Swap Hariç Net Rezervler, KKM Çözülmesi ve TLREF Aktarım Mekanizması',
-        summary: 'TCMB bilanço kompozisyonundaki iyileşmenin gecelik faiz koridoru ve 2Y–10Y DİBS getiri eğrisi üzerindeki yansımaları.',
-        body: 'Swap hariç net rezervlerdeki pozitif eğilim ve Kur Korumalı Mevduat (KKM) bakiyesindeki kademeli çözülme, TL likidite koşullarında sterilizasyon araçlarının önemini artırmaktadır.\n\nTLREF oranının politika faizi bandı içerisindeki seyri, kısa vadeli tahvil faizleri ile uzun vadeli enflasyon beklentileri arasındaki getiri eğrisi eğimini (2s10s spread) doğrudan şekillendirmektedir.'
-      },
-      {
-        id: 'art-3',
-        category: 'Global',
-        date: 'Kasım 2026 • Küresel Makro & FX',
-        title: 'UIP İhlali (Forward Rate Bias) ve Gelişmekte Olan Ülke Carry Trade Döngüleri',
-        summary: 'Düşük VIX rejimlerinde JPY ve CHF fonlamalı carry stratejilerinin performansı ile kuyruk riski kırılganlıkları.',
-        body: 'Korunmasız Faiz Paritesi (UIP) teorik olarak yüksek faizli para biriminin faiz farkı kadar değer kaybedeceğini öngörse de, ampirik veriler kısa ve orta vadede forward rate bias anomalisinin sürdüğünü göstermektedir.\n\nAncak FRM perspektifinden bakıldığında carry getirileri negatif çarpıklık taşır; küresel oynaklık endeksi (VIX) 20 eşiğinin üzerine sıçradığında kaldıraçlı pozisyonların hızla çözülmesi sert kur düzeltmelerine yol açabilir.'
-      },
-      {
-        id: 'art-4',
-        category: 'Risk analiz',
-        date: 'Kasım 2026 • Kantitatif Risk',
-        title: 'Şişman Kuyruk Dağılımlarında Parametrik VaR vs Expected Shortfall (CVaR)',
-        summary: 'Normal dağılım varsayımının kriz dönemlerindeki yetersizliği ve %99 güven düzeyinde Expected Shortfall modellemesi.',
-        body: 'Finansal getiri serileri yüksek basıklık (leptokurtic) sergilediğinden, klasik varyans-kovaryans (Parametrik) VaR modelleri kuyruk kayıplarını sistematik olarak düşük tahmin etmektedir.\n\nBasel III/IV standartlarıyla uyumlu Expected Shortfall (ES) yaklaşımı, VaR eşiğini aşan en kötü senaryoların ortalamasını alarak sermaye yeterliliği ve stres testlerinde çok daha tutarlı bir risk ölçüsü sunar.'
-      }
-    ];
-
-    const DEFAULT_PPK_ENTRIES = [
-      {
-        id: 'ppk-2026-11',
-        period: 'Kasım 2026 PPK',
-        rate: '%47.50 (Sabit Tutuldu)',
-        official: 'Para Politikası Kurulu, politika faizi olan bir hafta vadeli repo ihale faiz oranının yüzde 47,50 düzeyinde sabit tutulmasına karar vermiştir. Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana kadar sıkı para politikası duruşu sürdürülecektir.',
-        comment: 'CensoredQuant Değerlendirmesi: Kurul, hizmet enflasyonundaki katılık ve hanehalkı enflasyon beklentilerindeki yavaş yakınsama nedeniyle ihtiyatlı duruşunu korudu. Likidite fazlasının sterilizasyonu ve TLREF koridorunun sıkı tutulması, kısa vadeli reel getiri cazibesini desteklemeye devam ediyor.'
-      },
-      {
-        id: 'ppk-2026-10',
-        period: 'Ekim 2026 PPK',
-        rate: '%47.50 (Sabit Tutuldu)',
-        official: 'Kurul, yurt içi talepteki dengelenme sürecinin enflasyondaki düşüşü desteklediğini değerlendirmekle birlikte, enflasyon beklentileri ve fiyatlama davranışlarının dezenflasyon süreci açısından risk unsuru olmaya devam ettiğini vurgulamıştır.',
-        comment: 'CensoredQuant Değerlendirmesi: Metinde "veriye dayalı ve toplantı bazlı" yaklaşımın öne çıkarılması, piyasadaki erken gevşeme fiyatlamalarını dengeledi. 2 yıllık DİBS getirilerinde sınırlı geri çekilme görülürken CDS primi yatay seyrini korudu.'
-      }
-    ];
-
-    const DEFAULT_CARRY_COMMENTARY =
-      'TCMB sıkı para politikası duruşu ve yüksek TL politika faizi (r_T = %47,50) sayesinde TRY bacaklı carry pozisyonları, düşük küresel volatilite (VIX < 16) ortamında güçlü faiz farkı (carry tamponu) sunmaya devam ediyor. Özellikle JPY ve CHF fonlamalı sepetlerde başabaş kur marjının geniş kalması, kısa vadeli UIP sapmasından yararlanan kurumsal akımları destekliyor.';
-
-    // =========================================================================
-    // 2. TOAST & PERSISTENCE HELPERS
-    // =========================================================================
     function showToast(msg) {
       const box = document.getElementById('toastBox');
       if (!box) return;
@@ -1028,47 +317,6 @@
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
     }
 
-    function loadArticlesData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.ARTICLES);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return [...DEFAULT_ARTICLES_DATA];
-    }
-
-    function saveArticlesData(list) {
-      try { localStorage.setItem(STORAGE_KEYS.ARTICLES, JSON.stringify(list)); } catch (e) {}
-    }
-
-    function loadPpkEntries() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.PPK);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return [...DEFAULT_PPK_ENTRIES];
-    }
-
-    function savePpkEntries(list) {
-      try { localStorage.setItem(STORAGE_KEYS.PPK, JSON.stringify(list)); } catch (e) {}
-    }
-
-    function loadCarryCommentary() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.CARRY_COMMENT);
-        if (raw && raw.trim().length > 0) return raw;
-      } catch (e) {}
-      return DEFAULT_CARRY_COMMENTARY;
-    }
-
-    // =========================================================================
-    // 3. FX CARRY TRADE ENGINE & MARKET OVERVIEW GRIDS
-    // =========================================================================
     const CARRY_PAIRS = [
       { id: 'USD/TRY', label: 'TRY (Long) / USD (Short) — USD/TRY', target: 'TRY', funding: 'USD', rT: 0.4750, rF: 0.0450, spot: 35.42, baseFwd: 39.80, quoteMode: 'funding_per_target_inv' },
       { id: 'EUR/TRY', label: 'TRY (Long) / EUR (Short) — EUR/TRY', target: 'TRY', funding: 'EUR', rT: 0.4750, rF: 0.0300, spot: 38.18, baseFwd: 43.10, quoteMode: 'funding_per_target_inv' },
@@ -1080,41 +328,28 @@
       { id: 'USD/CHF', label: 'USD (Long) / CHF (Short) — G10 Spread', target: 'USD', funding: 'CHF', rT: 0.0450, rF: 0.0075, spot: 0.8840, baseFwd: 0.8710, quoteMode: 'direct' }
     ];
 
+    let GLOBAL_MARKET_LIVE = null;
+    let TR_MARKET_LIVE = null;
+
     function computeCarryMetrics(pair, scenario) {
       const S0 = pair.spot;
-      let S1 = S0;
-      let breakeven = S0;
-      let netReturn = 0;
-
+      let S1 = S0, breakeven = S0, netReturn = 0;
       if (pair.quoteMode === 'funding_per_target_inv') {
-        // S is quoted as TRY per 1 unit of Foreign Funding currency (e.g. USD/TRY = 35.42)
-        // Target (TRY) depreciation means S1 increases
         if (scenario === 'flat') S1 = S0;
         else if (scenario === 'base') S1 = pair.baseFwd;
         else if (scenario === 'dep5') S1 = S0 * 1.05;
         else if (scenario === 'dep10') S1 = S0 * 1.10;
-
         breakeven = S0 * ((1 + pair.rT) / (1 + pair.rF));
         netReturn = (1 + pair.rT) * (S0 / S1) - (1 + pair.rF);
       } else {
-        // Direct quote: 1 Target = S Funding (e.g. 1 AUD = 99.40 JPY)
-        // Target depreciation means S1 decreases
         if (scenario === 'flat') S1 = S0;
         else if (scenario === 'base') S1 = pair.baseFwd;
         else if (scenario === 'dep5') S1 = S0 * 0.95;
         else if (scenario === 'dep10') S1 = S0 * 0.90;
-
         breakeven = S0 * ((1 + pair.rF) / (1 + pair.rT));
         netReturn = (1 + pair.rT) * (S1 / S0) - (1 + pair.rF);
       }
-
-      return {
-        S0,
-        S1,
-        breakeven,
-        spreadPct: (pair.rT - pair.rF) * 100,
-        netReturnPct: netReturn * 100
-      };
+      return { S0, S1, breakeven, spreadPct: (pair.rT - pair.rF) * 100, netReturnPct: netReturn * 100 };
     }
 
     function initCarryTradeSelects() {
@@ -1125,27 +360,17 @@
       bSel.innerHTML = CARRY_PAIRS.map(p => `<option value="${p.id}" ${p.id === 'AUD/JPY' ? 'selected' : ''}>${p.label}</option>`).join('');
     }
 
-    function selectCarryPair(pairId) {
-      const pSel = document.getElementById('carryPrimaryPair');
-      if (pSel) {
-        pSel.value = pairId;
-        renderCarryTradeModule();
-      }
-    }
-
     function renderCarryTradeModule() {
       const pSel = document.getElementById('carryPrimaryPair');
       const bSel = document.getElementById('carryBenchmarkPair');
       const sSel = document.getElementById('carryScenarioSelect');
       const cardsEl = document.getElementById('carryBenchmarkCards');
       const tbody = document.getElementById('carryTableBody');
-      const commentEl = document.getElementById('carryCommentaryDisplay');
       if (!pSel || !bSel || !sSel || !cardsEl || !tbody) return;
 
       const scenario = sSel.value;
       const p1 = CARRY_PAIRS.find(p => p.id === pSel.value) || CARRY_PAIRS[0];
       const p2 = CARRY_PAIRS.find(p => p.id === bSel.value) || CARRY_PAIRS[4];
-
       const m1 = computeCarryMetrics(p1, scenario);
       const m2 = computeCarryMetrics(p2, scenario);
       const alphaDiff = m1.netReturnPct - m2.netReturnPct;
@@ -1153,120 +378,89 @@
       cardsEl.innerHTML = `
         <div class="p-4 rounded-xl bg-obsidian border border-quantGreen/40">
           <div class="text-[11px] text-slate-400">ANA PARİTE // ${p1.id}</div>
-          <div class="text-2xl font-bold ${m1.netReturnPct >= 0 ? 'text-quantGreen' : 'text-quantRed'} mt-1">
-            ${m1.netReturnPct >= 0 ? '+' : ''}${m1.netReturnPct.toFixed(2)}%
-          </div>
-          <div class="text-[11px] text-slate-400 mt-1">
-            Spot: <span class="text-white">${m1.S0.toFixed(2)}</span> • Başabaş: <span class="text-quantBlue">${m1.breakeven.toFixed(2)}</span>
-          </div>
+          <div class="text-2xl font-bold ${m1.netReturnPct >= 0 ? 'text-quantGreen' : 'text-quantRed'} mt-1">${m1.netReturnPct >= 0 ? '+' : ''}${m1.netReturnPct.toFixed(2)}%</div>
         </div>
-
         <div class="p-4 rounded-xl bg-obsidian border border-quantAmber/40">
           <div class="text-[11px] text-slate-400">BENCHMARK // ${p2.id}</div>
-          <div class="text-2xl font-bold ${m2.netReturnPct >= 0 ? 'text-quantAmber' : 'text-quantRed'} mt-1">
-            ${m2.netReturnPct >= 0 ? '+' : ''}${m2.netReturnPct.toFixed(2)}%
-          </div>
-          <div class="text-[11px] text-slate-400 mt-1">
-            Spot: <span class="text-white">${m2.S0.toFixed(2)}</span> • Başabaş: <span class="text-quantBlue">${m2.breakeven.toFixed(2)}</span>
-          </div>
+          <div class="text-2xl font-bold ${m2.netReturnPct >= 0 ? 'text-quantAmber' : 'text-quantRed'} mt-1">${m2.netReturnPct >= 0 ? '+' : ''}${m2.netReturnPct.toFixed(2)}%</div>
         </div>
-
         <div class="p-4 rounded-xl bg-obsidian border border-quantBlue/40">
-          <div class="text-[11px] text-slate-400">CARRY SPREAD ALPHA (${p1.id} - ${p2.id})</div>
-          <div class="text-2xl font-bold ${alphaDiff >= 0 ? 'text-quantBlue' : 'text-quantRed'} mt-1">
-            ${alphaDiff >= 0 ? '+' : ''}${alphaDiff.toFixed(2)}%
-          </div>
-          <div class="text-[11px] text-slate-400 mt-1">
-            Faiz Farkı Avantajı: <span class="text-white">${(m1.spreadPct - m2.spreadPct).toFixed(2)} puan</span>
-          </div>
-        </div>
-      `;
+          <div class="text-[11px] text-slate-400">CARRY SPREAD (ALFA)</div>
+          <div class="text-2xl font-bold ${alphaDiff >= 0 ? 'text-quantGreen' : 'text-quantRed'} mt-1">${alphaDiff >= 0 ? '+' : ''}${alphaDiff.toFixed(2)}%</div>
+        </div>`;
 
-      tbody.innerHTML = CARRY_PAIRS.map(pair => {
-        const m = computeCarryMetrics(pair, scenario);
-        const isSelected = pair.id === p1.id;
+      tbody.innerHTML = CARRY_PAIRS.map(p => {
+        const m = computeCarryMetrics(p, scenario);
         return `
-          <tr onclick="selectCarryPair('${pair.id}')" class="cursor-pointer transition ${isSelected ? 'bg-quantGreen/10' : 'hover:bg-surface/80'}">
-            <td class="py-3 px-4 font-semibold text-white">
-              ${pair.id} <span class="text-[10px] text-slate-400 block font-normal">Long ${pair.target} (${(pair.rT*100).toFixed(2)}%) / Short ${pair.funding} (${(pair.rF*100).toFixed(2)}%)</span>
-            </td>
-            <td class="py-3 px-4 text-slate-200">${m.S0.toFixed(2)}</td>
+          <tr class="hover:bg-surface/80 transition">
+            <td class="py-3 px-4 font-semibold text-white">${p.id}</td>
+            <td class="py-3 px-4 text-slate-200">${m.S0.toFixed(p.id === 'USD/CHF' ? 4 : 2)}</td>
             <td class="py-3 px-4 text-quantBlue">+${m.spreadPct.toFixed(2)}%</td>
-            <td class="py-3 px-4 text-slate-300">${m.S1.toFixed(2)}</td>
-            <td class="py-3 px-4 text-quantAmber">${m.breakeven.toFixed(2)}</td>
-            <td class="py-3 px-4 text-right font-bold ${m.netReturnPct >= 0 ? 'text-quantGreen' : 'text-quantRed'}">
-              ${m.netReturnPct >= 0 ? '+' : ''}${m.netReturnPct.toFixed(2)}%
-            </td>
-          </tr>
-        `;
+            <td class="py-3 px-4 text-slate-200">${m.S1.toFixed(p.id === 'USD/CHF' ? 4 : 2)}</td>
+            <td class="py-3 px-4 text-quantAmber">${m.breakeven.toFixed(p.id === 'USD/CHF' ? 4 : 2)}</td>
+            <td class="py-3 px-4 text-right font-bold ${m.netReturnPct >= 0 ? 'text-quantGreen' : 'text-quantRed'}">${m.netReturnPct >= 0 ? '+' : ''}${m.netReturnPct.toFixed(2)}%</td>
+          </tr>`;
       }).join('');
+    }
 
-      if (commentEl) commentEl.textContent = loadCarryCommentary();
+    function fmtYahooChange(entry, mode) {
+      if (!entry) return { chg: '--', pos: true };
+      if (mode === 'yield') {
+        const bps = Math.round(entry.diff * 100);
+        return { chg: `${bps >= 0 ? '+' : ''}${bps} bps`, pos: bps <= 0 };
+      }
+      if (mode === 'vol') return { chg: `${entry.diff >= 0 ? '+' : ''}${entry.diff.toFixed(2)}`, pos: entry.diff <= 0 };
+      return { chg: `${entry.pct >= 0 ? '+' : ''}${entry.pct.toFixed(2)}%`, pos: entry.pct >= 0 };
     }
 
     function renderMarketSections() {
+      const b100 = TR_MARKET_LIVE && TR_MARKET_LIVE.bist100;
+      const b100Chg = b100 ? fmtYahooChange(b100, 'pct') : { chg: '+1.18%', pos: true };
       const trCards = [
-        { label: 'BIST 100 Endeksi', val: '9,845.20', chg: '+1.18%', pos: true, macroId: 'bank_loans' },
-        { label: 'USD / TRY Spot', val: '35.4200', chg: '+0.14%', pos: true, macroId: 'net_reserves' },
-        { label: 'TCMB Politika Faizi', val: '%47.50', chg: 'Sabit', pos: true, macroId: 'policy_rate' },
-        { label: 'TLREF Gecelik Oran', val: '%47.38', chg: '-12 bps', pos: true, macroId: 'tlref' },
-        { label: 'TR 2Y Devlet Tahvili', val: '%40.65', chg: '-25 bps', pos: true, macroId: 'bond_2y' },
-        { label: 'TR 10Y Devlet Tahvili', val: '%29.80', chg: '-18 bps', pos: true, macroId: 'bond_10y' },
-        { label: 'TR 5Y CDS Primi', val: '258.4 bps', chg: '-3.2 bps', pos: true, macroId: 'net_reserves' },
-        { label: 'TÜFE Aylık Değişim', val: '%1.85', chg: 'TÜİK', pos: true, macroId: 'cpi_mom' },
-        { label: 'Hanehalkı Enfl. Bekl.', val: '%61.50', chg: '12 Ay Sonrası', pos: false, macroId: 'hh_infl_exp' },
-        { label: 'Swap Hariç Net Rezerv', val: '45.8 Mrd$', chg: '+1.4 Mrd$', pos: true, macroId: 'net_reserves' },
-        { label: 'TCMB Brüt Rezerv', val: '161.4 Mrd$', chg: '+2.1 Mrd$', pos: true, macroId: 'cb_reserves' },
-        { label: 'KKM Bakiyesi', val: '32.4 Mrd$', chg: '-1.9 Mrd$', pos: true, macroId: 'kkm_usd' }
+        { label: 'BIST 100 Endeksi', val: b100 ? b100.price.toLocaleString('en-US', { minimumFractionDigits: 2 }) : '9,845.20', chg: b100Chg.chg, pos: b100Chg.pos },
+        { label: 'USD / TRY Spot', val: String(CARRY_PAIRS[0].spot.toFixed(4)), chg: 'EVDS', pos: true },
+        { label: 'TCMB Politika Faizi', val: '%47.50', chg: 'Sabit', pos: true },
+        { label: 'TLREF Gecelik Oran', val: '%47.38', chg: 'EVDS', pos: true },
+        { label: 'TR 2Y Devlet Tahvili', val: '%40.65', chg: 'EVDS', pos: true },
+        { label: 'TR 10Y Devlet Tahvili', val: '%29.80', chg: 'EVDS', pos: true },
+        { label: 'TR 5Y CDS Primi', val: '258.4 bps', chg: '-3.2 bps', pos: true },
+        { label: 'TÜFE Aylık Değişim', val: '%1.85', chg: 'TÜİK', pos: true },
+        { label: 'Hanehalkı Enfl. Bekl.', val: '%61.50', chg: '12 Ay', pos: false },
+        { label: 'Swap Hariç Net Rezerv', val: '45.8 Mrd$', chg: 'EVDS', pos: true },
+        { label: 'TCMB Brüt Rezerv', val: '161.4 Mrd$', chg: 'EVDS', pos: true },
+        { label: 'KKM Bakiyesi', val: '32.4 Mrd$', chg: 'EVDS', pos: true }
       ];
 
+      const g = GLOBAL_MARKET_LIVE || {};
+      const mkCard = (key, label, defVal, defChg, defPos, mode = 'pct', prefix = '') => {
+        const entry = g[key];
+        if (!entry) return { label, val: defVal, chg: defChg, pos: defPos };
+        const formattedVal = mode === 'yield'
+          ? `%${entry.price.toFixed(2)}`
+          : `${prefix}${entry.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        const c = fmtYahooChange(entry, mode);
+        return { label, val: formattedVal, chg: c.chg, pos: c.pos };
+      };
+
       const glCards = [
-        { label: 'S&P 500 Index', val: '6,042.10', chg: '+0.45%', pos: true },
-        { label: 'NASDAQ 100', val: '21,380.40', chg: '+0.62%', pos: true },
-        { label: 'DAX 40 (Almanya)', val: '20,115.80', chg: '+0.31%', pos: true },
-        { label: 'Nikkei 225 (Japonya)', val: '39,240.00', chg: '-0.28%', pos: false },
-        { label: 'CBOE VIX Volatilite', val: '14.20', chg: '-0.65', pos: true },
-        { label: 'MOVE Tahvil Volatilite', val: '94.80', chg: '-1.40', pos: true },
-        { label: 'US 2Y Treasury', val: '%4.16', chg: '-2 bps', pos: true },
-        { label: 'US 10Y Treasury', val: '%4.28', chg: '+1 bps', pos: false },
-        { label: 'US 30Y Treasury', val: '%4.49', chg: '+2 bps', pos: false },
-        { label: 'DXY Dolar Endeksi', val: '106.45', chg: '+0.18%', pos: true },
-        { label: 'Ons Altın (XAU/USD)', val: '$2,684.50', chg: '+0.54%', pos: true },
-        { label: 'Brent Ham Petrol', val: '$73.40', chg: '-0.42%', pos: false }
+        mkCard('sp500', 'S&P 500 Index', '6,042.10', '+0.45%', true, 'pct'),
+        mkCard('ndx', 'NASDAQ 100', '21,380.40', '+0.62%', true, 'pct'),
+        mkCard('dax', 'DAX 40 (Almanya)', '20,115.80', '+0.31%', true, 'pct'),
+        mkCard('n225', 'Nikkei 225 (Japonya)', '39,240.00', '-0.28%', false, 'pct'),
+        mkCard('vix', 'CBOE VIX Volatilite', '14.20', '-0.65', true, 'vol'),
+        mkCard('move', 'MOVE Tahvil Volatilite', '94.80', '-1.40', true, 'vol'),
+        mkCard('us2y', 'US 2Y Treasury', '%4.16', '-2 bps', true, 'yield'),
+        mkCard('us10y', 'US 10Y Treasury', '%4.28', '+1 bps', false, 'yield'),
+        mkCard('us30y', 'US 30Y Treasury', '%4.49', '+2 bps', false, 'yield'),
+        mkCard('dxy', 'DXY Dolar Endeksi', '106.45', '+0.18%', true, 'pct'),
+        mkCard('gold', 'Ons Altın (XAU/USD)', '$2,684.50', '+0.54%', true, 'pct', '$'),
+        mkCard('brent', 'Brent Ham Petrol', '$73.40', '-0.42%', false, 'pct', '$')
       ];
 
       const trEl = document.getElementById('turkeyMarketGrid');
       const glEl = document.getElementById('globalMarketGrid');
-
-      if (trEl) {
-        trEl.innerHTML = trCards.map(c => `
-          <div onclick="jumpToMacroSeries('${c.macroId}')" class="cursor-pointer p-3 rounded-xl bg-obsidian border border-borderDark hover:border-quantGreen transition group">
-            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-              <span class="truncate">${c.label}</span>
-              <span class="text-quantGreen opacity-60 group-hover:opacity-100">↗</span>
-            </div>
-            <div class="text-sm sm:text-base font-mono font-bold text-white mt-1">${c.val}</div>
-            <div class="text-[11px] font-mono ${c.pos ? 'text-quantGreen' : 'text-quantAmber'} mt-0.5">${c.chg}</div>
-          </div>
-        `).join('');
-      }
-
-      if (glEl) {
-        glEl.innerHTML = glCards.map(c => `
-          <div class="p-3 rounded-xl bg-obsidian border border-borderDark">
-            <div class="text-[10px] font-mono text-slate-400 truncate">${c.label}</div>
-            <div class="text-sm sm:text-base font-mono font-bold text-white mt-1">${c.val}</div>
-            <div class="text-[11px] font-mono ${c.pos ? 'text-quantBlue' : 'text-quantRed'} mt-0.5">${c.chg}</div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function jumpToMacroSeries(seriesId) {
-      const lab = document.getElementById('quant-lab');
-      if (lab) lab.scrollIntoView({ behavior: 'smooth' });
-      populateMacroSelects(seriesId, 'cpi_mom');
-      renderMacroBenchmark();
+      if (trEl) trEl.innerHTML = trCards.map(c => `<div class="p-3 rounded-xl bg-obsidian border border-borderDark"><div class="text-[10px] font-mono text-slate-400 truncate">${c.label}</div><div class="text-sm sm:text-base font-mono font-bold text-white mt-1">${c.val}</div><div class="text-[11px] font-mono ${c.pos ? 'text-quantGreen' : 'text-quantAmber'} mt-0.5">${c.chg}</div></div>`).join('');
+      if (glEl) glEl.innerHTML = glCards.map(c => `<div class="p-3 rounded-xl bg-obsidian border border-borderDark"><div class="text-[10px] font-mono text-slate-400 truncate">${c.label}</div><div class="text-sm sm:text-base font-mono font-bold text-white mt-1">${c.val}</div><div class="text-[11px] font-mono ${c.pos ? 'text-quantBlue' : 'text-quantRed'} mt-0.5">${c.chg}</div></div>`).join('');
     }
 
     async function syncLiveFxRates(notifyUser) {
@@ -1275,1470 +469,175 @@
         if (!res.ok) throw new Error('Network');
         const data = await res.json();
         const rates = data && data.rates;
-        if (rates && rates.TRY && rates.EUR && rates.JPY && rates.CHF) {
+        if (rates && rates.TRY) {
           const usdTry = rates.TRY;
-          const eurTry = usdTry / rates.EUR;
-          const jpyTry100 = (usdTry / rates.JPY) * 100;
-          const chfTry = usdTry / rates.CHF;
-
-          CARRY_PAIRS.forEach(p => {
-            if (p.id === 'USD/TRY') { p.spot = Number(usdTry.toFixed(4)); p.baseFwd = Number((usdTry * 1.11).toFixed(2)); }
-            if (p.id === 'EUR/TRY') { p.spot = Number(eurTry.toFixed(4)); p.baseFwd = Number((eurTry * 1.12).toFixed(2)); }
-            if (p.id === '100JPY/TRY') { p.spot = Number(jpyTry100.toFixed(4)); p.baseFwd = Number((jpyTry100 * 1.13).toFixed(2)); }
-            if (p.id === 'CHF/TRY') { p.spot = Number(chfTry.toFixed(4)); p.baseFwd = Number((chfTry * 1.13).toFixed(2)); }
-            if (p.id === 'USD/JPY') { p.spot = Number(rates.JPY.toFixed(2)); }
-            if (p.id === 'USD/CHF') { p.spot = Number(rates.CHF.toFixed(4)); }
-          });
-
-          const tUsd = document.getElementById('tickerUsdTry');
-          const tEur = document.getElementById('tickerEurTry');
-          if (tUsd) tUsd.textContent = usdTry.toFixed(4);
-          if (tEur) tEur.textContent = eurTry.toFixed(4);
-
+          CARRY_PAIRS[0].spot = Number(usdTry.toFixed(4));
+          document.getElementById('tickerUsdTry').textContent = usdTry.toFixed(4);
           renderCarryTradeModule();
+          renderMarketSections();
           if (notifyUser) showToast('Canlı döviz kurları güncellendi.');
         }
       } catch (e) {
-        if (notifyUser) showToast('Referans TCMB/Piyasa kurları aktif.');
+        if (notifyUser) showToast('Referans kurlar aktif.');
       }
     }
 
-    // =========================================================================
-    // 4. BLACK-SCHOLES-MERTON & CRR BINOMIAL ENGINE
-    // =========================================================================
     function normCDF(x) {
-      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
-      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
       const sign = x < 0 ? -1 : 1;
       const absX = Math.abs(x) / Math.sqrt(2.0);
       const t = 1.0 / (1.0 + p * absX);
-      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-absX * absX);
-      return 0.5 * (1.0 + sign * y);
+      return 0.5 * (1.0 + sign * (1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-absX * absX)));
     }
+    function normPDF(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
 
-    function normPDF(x) {
-      return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
-    }
-
-    function getCalculatorInputs() {
+    function calculateOptionBlackScholes() {
       const S = Math.max(0.01, parseFloat(document.getElementById('optSpot')?.value) || 100);
       const K = Math.max(0.01, parseFloat(document.getElementById('optStrike')?.value) || 100);
       const T = Math.max(0.005, parseFloat(document.getElementById('optMaturity')?.value) || 0.5);
       const r = (parseFloat(document.getElementById('optRate')?.value) || 0) / 100;
       const sigma = Math.max(0.005, (parseFloat(document.getElementById('optVol')?.value) || 25) / 100);
       const q = (parseFloat(document.getElementById('optDiv')?.value) || 0) / 100;
-      return { S, K, T, r, sigma, q };
-    }
-
-    function computeBSM(S, K, T, r, sigma, q) {
       const sqrtT = Math.sqrt(T);
       const d1 = (Math.log(S / K) + (r - q + 0.5 * sigma * sigma) * T) / (sigma * sqrtT);
       const d2 = d1 - sigma * sqrtT;
-      const discR = Math.exp(-r * T);
-      const discQ = Math.exp(-q * T);
-
+      const discR = Math.exp(-r * T), discQ = Math.exp(-q * T);
       const call = S * discQ * normCDF(d1) - K * discR * normCDF(d2);
       const put = K * discR * normCDF(-d2) - S * discQ * normCDF(-d1);
-
-      const deltaC = discQ * normCDF(d1);
-      const deltaP = discQ * (normCDF(d1) - 1);
+      const deltaC = discQ * normCDF(d1), deltaP = discQ * (normCDF(d1) - 1);
       const gamma = (discQ * normPDF(d1)) / (S * sigma * sqrtT);
       const vega = (S * discQ * normPDF(d1) * sqrtT) / 100;
       const thetaC = (-(S * discQ * normPDF(d1) * sigma) / (2 * sqrtT) - r * K * discR * normCDF(d2) + q * S * discQ * normCDF(d1)) / 365;
       const thetaP = (-(S * discQ * normPDF(d1) * sigma) / (2 * sqrtT) + r * K * discR * normCDF(-d2) - q * S * discQ * normCDF(-d1)) / 365;
-      const rhoC = (K * T * discR * normCDF(d2)) / 100;
-      const rhoP = (-K * T * discR * normCDF(-d2)) / 100;
-
-      return { d1, d2, call, put, deltaC, deltaP, gamma, vega, thetaC, thetaP, rhoC, rhoP };
+      const rhoC = (K * T * discR * normCDF(d2)) / 100, rhoP = (-K * T * discR * normCDF(-d2)) / 100;
+      document.getElementById('callBsmPrice').textContent = call.toFixed(2);
+      document.getElementById('putBsmPrice').textContent = put.toFixed(2);
+      document.getElementById('callGreeksRow').innerHTML = `<div><span class="text-slate-500 block">Δ</span>${deltaC.toFixed(3)}</div><div><span class="text-slate-500 block">Γ</span>${gamma.toFixed(4)}</div><div><span class="text-slate-500 block">ν</span>${vega.toFixed(3)}</div><div><span class="text-slate-500 block">Θ</span>${thetaC.toFixed(3)}</div><div><span class="text-slate-500 block">ρ</span>${rhoC.toFixed(3)}</div>`;
+      document.getElementById('putGreeksRow').innerHTML = `<div><span class="text-slate-500 block">Δ</span>${deltaP.toFixed(3)}</div><div><span class="text-slate-500 block">Γ</span>${gamma.toFixed(4)}</div><div><span class="text-slate-500 block">ν</span>${vega.toFixed(3)}</div><div><span class="text-slate-500 block">Θ</span>${thetaP.toFixed(3)}</div><div><span class="text-slate-500 block">ρ</span>${rhoP.toFixed(3)}</div>`;
     }
 
-    function computeBinomialCRR(S, K, T, r, sigma, q, isCall, steps) {
-      const dt = T / steps;
-      const u = Math.exp(sigma * Math.sqrt(dt));
-      const d = 1 / u;
-      const p = (Math.exp((r - q) * dt) - d) / (u - d);
-      const disc = Math.exp(-r * dt);
-
-      const prices = new Array(steps + 1);
-      for (let i = 0; i <= steps; i++) {
-        const ST = S * Math.pow(u, steps - i) * Math.pow(d, i);
-        prices[i] = isCall ? Math.max(0, ST - K) : Math.max(0, K - ST);
-      }
-
-      for (let step = steps - 1; step >= 0; step--) {
-        for (let i = 0; i <= step; i++) {
-          const hold = disc * (p * prices[i] + (1 - p) * prices[i + 1]);
-          const ST = S * Math.pow(u, step - i) * Math.pow(d, i);
-          const exercise = isCall ? Math.max(0, ST - K) : Math.max(0, K - ST);
-          prices[i] = Math.max(hold, exercise);
-        }
-      }
-      return prices[0];
-    }
-
-    let optionPayoffChartInstance = null;
-    let activePayoffSide = 'call';
-
-    function setPayoffChartSide(side) {
-      activePayoffSide = side;
-      const cBtn = document.getElementById('payoffSideCallBtn');
-      const pBtn = document.getElementById('payoffSidePutBtn');
-      if (cBtn && pBtn) {
-        cBtn.className = side === 'call' ? 'px-3 py-1.5 rounded-lg bg-quantGreen text-obsidian font-bold' : 'px-3 py-1.5 rounded-lg bg-surface border border-borderDark text-slate-300';
-        pBtn.className = side === 'put' ? 'px-3 py-1.5 rounded-lg bg-quantRed text-white font-bold' : 'px-3 py-1.5 rounded-lg bg-surface border border-borderDark text-slate-300';
-      }
-      calculateOptionBlackScholes();
-    }
-
-    function renderOptionPayoffChart(S, K, T, r, sigma, q) {
-      const ctx = document.getElementById('optionPayoffChart');
-      if (!ctx) return;
-
-      const labels = [];
-      const expiryPayoff = [];
-      const bsmCurve = [];
-      const minS = Math.max(1, K * 0.65);
-      const maxS = K * 1.35;
-      const step = (maxS - minS) / 28;
-
-      for (let x = minS; x <= maxS + 0.001; x += step) {
-        labels.push(x.toFixed(1));
-        const res = computeBSM(x, K, T, r, sigma, q);
-        if (activePayoffSide === 'call') {
-          expiryPayoff.push(Number(Math.max(0, x - K).toFixed(2)));
-          bsmCurve.push(Number(res.call.toFixed(2)));
-        } else {
-          expiryPayoff.push(Number(Math.max(0, K - x).toFixed(2)));
-          bsmCurve.push(Number(res.put.toFixed(2)));
-        }
-      }
-
-      if (optionPayoffChartInstance) optionPayoffChartInstance.destroy();
-      optionPayoffChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: activePayoffSide === 'call' ? 'Call BSM Teorik Değer (T=0)' : 'Put BSM Teorik Değer (T=0)',
-              data: bsmCurve,
-              borderColor: activePayoffSide === 'call' ? '#10B981' : '#EF4444',
-              backgroundColor: activePayoffSide === 'call' ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)',
-              borderWidth: 2.5,
-              pointRadius: 0,
-              fill: true,
-              tension: 0.25
-            },
-            {
-              label: 'Vade Sonu İçsel Değer (Payoff)',
-              data: expiryPayoff,
-              borderColor: '#38BDF8',
-              borderDash: [5, 5],
-              borderWidth: 2,
-              pointRadius: 0,
-              tension: 0
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { labels: { color: '#CBD5E1', font: { family: 'JetBrains Mono', size: 11 } } }
-          },
-          scales: {
-            x: {
-              title: { display: true, text: 'Dayanak Varlık Fiyatı (S_T)', color: '#64748B', font: { family: 'JetBrains Mono', size: 10 } },
-              ticks: { color: '#94A3B8', font: { family: 'JetBrains Mono', size: 10 }, maxTicksLimit: 10 },
-              grid: { color: 'rgba(148,163,184,0.08)' }
-            },
-            y: {
-              title: { display: true, text: 'Opsiyon Primi / Değer', color: '#64748B', font: { family: 'JetBrains Mono', size: 10 } },
-              ticks: { color: '#94A3B8', font: { family: 'JetBrains Mono', size: 10 } },
-              grid: { color: 'rgba(148,163,184,0.08)' }
-            }
-          }
-        }
-      });
-    }
-
-    function calculateOptionBlackScholes(notifyUser) {
-      const { S, K, T, r, sigma, q } = getCalculatorInputs();
-      const bsm = computeBSM(S, K, T, r, sigma, q);
-      const binC = computeBinomialCRR(S, K, T, r, sigma, q, true, 100);
-      const binP = computeBinomialCRR(S, K, T, r, sigma, q, false, 100);
-
-      document.getElementById('callBsmPrice').textContent = bsm.call.toFixed(2);
-      document.getElementById('callBinPrice').textContent = binC.toFixed(2);
-      document.getElementById('putBsmPrice').textContent = bsm.put.toFixed(2);
-      document.getElementById('putBinPrice').textContent = binP.toFixed(2);
-
-      const intrinsicCall = Math.max(0, S - K);
-      const timeValCall = Math.max(0, bsm.call - intrinsicCall);
-      const stripEl = document.getElementById('bsmAnalyticalStrip');
-      if (stripEl) {
-        stripEl.innerHTML = `
-          <div><span class="text-slate-500 block text-[10px]">d₁ Parametresi</span><strong class="text-white">${bsm.d1.toFixed(4)}</strong></div>
-          <div><span class="text-slate-500 block text-[10px]">d₂ Parametresi</span><strong class="text-white">${bsm.d2.toFixed(4)}</strong></div>
-          <div><span class="text-slate-500 block text-[10px]">N(d₁) / N(d₂)</span><strong class="text-quantGreen">${normCDF(bsm.d1).toFixed(3)} / ${normCDF(bsm.d2).toFixed(3)}</strong></div>
-          <div><span class="text-slate-500 block text-[10px]">Call İçsel Değer</span><strong class="text-slate-200">${intrinsicCall.toFixed(2)}</strong></div>
-          <div><span class="text-slate-500 block text-[10px]">Call Zaman Değeri</span><strong class="text-quantBlue">${timeValCall.toFixed(2)}</strong></div>
-          <div><span class="text-slate-500 block text-[10px]">Call Başabaş (S_T)</span><strong class="text-quantAmber">${(K + bsm.call).toFixed(2)}</strong></div>
-        `;
-      }
-
-      document.getElementById('callGreeksRow').innerHTML = `
-        <div><span class="text-slate-500 block">Δ Delta</span>${bsm.deltaC.toFixed(3)}</div>
-        <div><span class="text-slate-500 block">Γ Gamma</span>${bsm.gamma.toFixed(4)}</div>
-        <div><span class="text-slate-500 block">ν Vega</span>${bsm.vega.toFixed(3)}</div>
-        <div><span class="text-slate-500 block">Θ Theta</span>${bsm.thetaC.toFixed(3)}</div>
-        <div><span class="text-slate-500 block">ρ Rho</span>${bsm.rhoC.toFixed(3)}</div>
-      `;
-      document.getElementById('putGreeksRow').innerHTML = `
-        <div><span class="text-slate-500 block">Δ Delta</span>${bsm.deltaP.toFixed(3)}</div>
-        <div><span class="text-slate-500 block">Γ Gamma</span>${bsm.gamma.toFixed(4)}</div>
-        <div><span class="text-slate-500 block">ν Vega</span>${bsm.vega.toFixed(3)}</div>
-        <div><span class="text-slate-500 block">Θ Theta</span>${bsm.thetaP.toFixed(3)}</div>
-        <div><span class="text-slate-500 block">ρ Rho</span>${bsm.rhoP.toFixed(3)}</div>
-      `;
-
-      renderOptionPayoffChart(S, K, T, r, sigma, q);
-      if (notifyUser) showToast('Black-Scholes-Merton, CRR Binomial ve Payoff eğrisi güncellendi.');
-    }
-
-    // =========================================================================
-    // 5. BLOOMBERG OVDV 3D IMPLIED VOLATILITY SURFACE ENGINE
-    // =========================================================================
-    const VOL_MONEYNESS = [80, 85, 90, 95, 100, 105, 110, 115, 120];
-    const VOL_TERMS = ['1M', '2M', '3M', '6M', '9M', '1Y', '2Y'];
-    const VOL_TERM_YEARS = [1/12, 2/12, 3/12, 0.5, 0.75, 1.0, 2.0];
-
-    let volRotY = -0.68;
-    let volRotX = -0.46; // Negative tilts camera above looking down at the surface
-    let volPanX = 0;
-    let volPanY = 0;
-    let volZoom = 1.0;
-    let volInteractionMode = 'rotate'; // 'rotate' | 'pan' | 'zoom'
-    let activeOvdvTab = 'surface'; // 'table' | 'surface' | 'term' | 'skew'
-    let isDraggingVol = false;
-    let lastVolMouse = { x: 0, y: 0 };
-    let volTermSliceInstance = null;
-    let volSkewSliceInstance = null;
-
-    function setOvdvTab(tab) {
-      activeOvdvTab = tab;
-      const tabBtns = {
-        table: document.getElementById('ovdvTabTable'),
-        surface: document.getElementById('ovdvTabSurface'),
-        term: document.getElementById('ovdvTabTerm'),
-        skew: document.getElementById('ovdvTabSkew')
-      };
-      Object.entries(tabBtns).forEach(([k, btn]) => {
-        if (!btn) return;
-        btn.className = k === tab
-          ? 'px-2.5 py-0.5 bg-amber-400 text-black font-bold border border-amber-300 transition cursor-pointer'
-          : 'px-2.5 py-0.5 bg-[#2a2a2a] text-slate-300 border border-[#444] hover:bg-[#3a3a3a] transition cursor-pointer';
-      });
-
-      const leftPanel = document.getElementById('ovdvLeftPanel');
-      const rightPanel = document.getElementById('ovdvRightPanel');
-      const toolbar = document.getElementById('ovdvSurfaceToolbar');
-      const surfaceWrap = document.getElementById('ovdvSurfaceWrap');
-      const tableWrap = document.getElementById('ovdvTableWrap');
-      const termCard = document.getElementById('ovdvTermCard');
-      const skewCard = document.getElementById('ovdvSkewCard');
-      const termChartWrap = document.getElementById('ovdvTermChartWrap');
-      const skewChartWrap = document.getElementById('ovdvSkewChartWrap');
-
-      if (!leftPanel || !rightPanel || !surfaceWrap || !tableWrap || !termCard || !skewCard) return;
-
-      if (tab === 'table') {
-        leftPanel.classList.remove('hidden', 'lg:col-span-12');
-        leftPanel.classList.add('lg:col-span-7');
-        rightPanel.classList.remove('hidden', 'lg:col-span-12');
-        rightPanel.classList.add('lg:col-span-5');
-        toolbar?.classList.add('hidden');
-        surfaceWrap.classList.add('hidden');
-        tableWrap.classList.remove('hidden');
-        termCard.classList.remove('hidden');
-        skewCard.classList.remove('hidden');
-        if (termChartWrap) termChartWrap.className = 'h-40 w-full';
-        if (skewChartWrap) skewChartWrap.className = 'h-40 w-full';
-      } else if (tab === 'surface') {
-        leftPanel.classList.remove('hidden', 'lg:col-span-12');
-        leftPanel.classList.add('lg:col-span-7');
-        rightPanel.classList.remove('hidden', 'lg:col-span-12');
-        rightPanel.classList.add('lg:col-span-5');
-        toolbar?.classList.remove('hidden');
-        surfaceWrap.classList.remove('hidden');
-        tableWrap.classList.add('hidden');
-        termCard.classList.remove('hidden');
-        skewCard.classList.remove('hidden');
-        if (termChartWrap) termChartWrap.className = 'h-40 w-full';
-        if (skewChartWrap) skewChartWrap.className = 'h-40 w-full';
-      } else if (tab === 'term') {
-        leftPanel.classList.add('hidden');
-        rightPanel.classList.remove('hidden', 'lg:col-span-5');
-        rightPanel.classList.add('lg:col-span-12');
-        termCard.classList.remove('hidden');
-        skewCard.classList.add('hidden');
-        if (termChartWrap) termChartWrap.className = 'h-80 w-full';
-      } else if (tab === 'skew') {
-        leftPanel.classList.add('hidden');
-        rightPanel.classList.remove('hidden', 'lg:col-span-5');
-        rightPanel.classList.add('lg:col-span-12');
-        termCard.classList.add('hidden');
-        skewCard.classList.remove('hidden');
-        if (skewChartWrap) skewChartWrap.className = 'h-80 w-full';
-      }
-
-      updateVolatilitySurface();
-    }
-
-    function renderOvdvVolTable(grid) {
-      const wrap = document.getElementById('ovdvTableWrap');
-      if (!wrap) return;
-      let html = `
-        <div class="flex items-center justify-between mb-2 px-1">
-          <span class="text-amber-300 font-bold text-xs">Implied Volatility Matrix (%) — Term × Moneyness</span>
-          <span class="text-slate-400 text-[10px]">Mid Quotes</span>
-        </div>
-        <table class="w-full border-collapse text-center">
-          <thead>
-            <tr class="bg-[#181818] text-amber-300 border-b border-[#444]">
-              <th class="py-2 px-2 text-left border-r border-[#333]">Term \\ Mny</th>
-              ${VOL_MONEYNESS.map(m => `<th class="py-2 px-1.5 border-r border-[#262626]">${m}%</th>`).join('')}
-            </tr>
-          </thead>
-          <tbody>
-      `;
-      VOL_TERMS.forEach((term, ti) => {
-        html += `<tr class="border-b border-[#222] hover:bg-[#161b22]">`;
-        html += `<td class="py-2 px-2 text-left font-bold text-white bg-[#121212] border-r border-[#333]">${term}</td>`;
-        grid[ti].forEach((val, mi) => {
-          const isAtm = VOL_MONEYNESS[mi] === 100;
-          const color = val >= 36 ? 'text-red-400' : val >= 30 ? 'text-amber-300' : 'text-emerald-400';
-          html += `<td class="py-2 px-1.5 border-r border-[#1f1f1f] ${isAtm ? 'bg-amber-500/10 font-bold' : ''} ${color}">${val.toFixed(2)}</td>`;
-        });
-        html += `</tr>`;
-      });
-      html += `</tbody></table>`;
-      wrap.innerHTML = html;
-    }
-
-    function setVolSurfaceMode(mode) {
-      volInteractionMode = mode;
-      const modes = {
-        rotate: document.getElementById('bbModeRotate'),
-        pan: document.getElementById('bbModePan'),
-        zoom: document.getElementById('bbModeZoom')
-      };
-      Object.entries(modes).forEach(([key, btn]) => {
-        if (!btn) return;
-        btn.className = key === mode
-          ? 'px-2.5 py-1 bg-[#2563eb] text-white font-bold border border-[#3b82f6] transition'
-          : 'px-2.5 py-1 bg-[#262626] text-slate-300 border border-[#444] hover:bg-[#333] transition';
-      });
-      const canvas = document.getElementById('volSurface3DCanvas');
-      if (canvas) {
-        if (mode === 'pan') canvas.style.cursor = 'move';
-        else if (mode === 'zoom') canvas.style.cursor = 'ns-resize';
-        else canvas.style.cursor = 'grab';
-      }
-    }
-
-    function setVolSurfaceFlat() {
-      // Top-down Bloomberg Flat view
-      volRotY = 0;
-      volRotX = -1.42;
-      volPanX = 0;
-      volPanY = 0;
-      volZoom = 1.0;
-      updateVolatilitySurface();
-      showToast('Flat (üstten görünüm) aktif edildi.');
-    }
-
-    function copyVolSurfaceImage() {
-      const canvas = document.getElementById('volSurface3DCanvas');
-      if (!canvas) return;
-      try {
-        canvas.toBlob(async (blob) => {
-          if (!blob) return;
-          if (navigator.clipboard && window.ClipboardItem) {
-            try {
-              await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-              showToast('3D Volatility Surface görüntüsü panoya kopyalandı.');
-              return;
-            } catch (err) {}
-          }
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'censoredquant-ovdv-surface.png';
-          a.click();
-          URL.revokeObjectURL(url);
-          showToast('Görüntü PNG olarak indirildi.');
-        }, 'image/png');
-      } catch (e) {
-        showToast('Görüntü kopyalanamadı.');
-      }
-    }
-
-    function resetVolSurfaceView() {
-      volRotY = -0.68;
-      volRotX = -0.46;
-      volPanX = 0;
-      volPanY = 0;
-      volZoom = 1.0;
-      setVolSurfaceMode('rotate');
-      updateVolatilitySurface();
-    }
-
-    function computeVolGrid(atmVol, skew, smile) {
-      return VOL_TERMS.map((term, ti) => {
-        const T = VOL_TERM_YEARS[ti];
-        const termAdj = (Math.sqrt(T) - 0.5) * 2.2;
-        return VOL_MONEYNESS.map(m => {
-          const x = (m - 100) / 10;
-          const iv = atmVol + termAdj - (skew * 0.35) * x + (smile * 0.28) * x * x;
-          return Math.max(15, Math.min(55, iv));
-        });
-      });
-    }
-
-    function project3D(x, y, z, cx, cy, scale) {
-      const cosY = Math.cos(volRotY), sinY = Math.sin(volRotY);
-      const x1 = x * cosY - z * sinY;
-      const z1 = x * sinY + z * cosY;
-
-      const cosX = Math.cos(volRotX), sinX = Math.sin(volRotX);
-      const y2 = y * cosX - z1 * sinX;
-      const z2 = y * sinX + z1 * cosX;
-
-      const fov = 3.2;
-      const persp = fov / (fov + z2 + 1.5);
-      return {
-        sx: cx + x1 * scale * persp,
-        sy: cy - y2 * scale * persp,
-        depth: z2
-      };
-    }
-
-    function getBloombergVolColor(iv) {
-      const t = Math.max(0, Math.min(1, (iv - 22) / 26));
-      if (t < 0.5) {
-        const k = t * 2;
-        const r = Math.round(16 + k * 225);
-        const g = Math.round(235 - k * 35);
-        const b = Math.round(45 - k * 35);
-        return `rgb(${r},${g},${b})`;
-      } else {
-        const k = (t - 0.5) * 2;
-        const r = Math.round(241 + k * 14);
-        const g = Math.round(200 - k * 145);
-        const b = 10;
-        return `rgb(${r},${g},${b})`;
-      }
-    }
-
-    function render3DVolCanvas(grid) {
-      const canvas = document.getElementById('volSurface3DCanvas');
-      if (!canvas) return;
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-
-      const W = rect.width;
-      const H = rect.height;
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, W, H);
-
-      const cx = W * 0.50 + volPanX;
-      const cy = H * 0.54 + volPanY;
-      const scale = Math.min(W, H) * 0.34 * volZoom;
-
-      const minIv = 15, maxIv = 55;
-      const normZ = (iv) => ((iv - minIv) / (maxIv - minIv)) * 1.35 - 0.35;
-      const lookingFromTop = Math.sin(volRotX) <= 0;
-
-      function drawGridAndAxes() {
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
-        ctx.lineWidth = 1;
-
-        for (let i = -1; i <= 1.001; i += 0.25) {
-          const p1 = project3D(i, -0.35, -1, cx, cy, scale);
-          const p2 = project3D(i, -0.35, 1, cx, cy, scale);
-          ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
-
-          const p3 = project3D(-1, -0.35, i, cx, cy, scale);
-          const p4 = project3D(1, -0.35, i, cx, cy, scale);
-          ctx.beginPath(); ctx.moveTo(p3.sx, p3.sy); ctx.lineTo(p4.sx, p4.sy); ctx.stroke();
-        }
-
-        ctx.fillStyle = 'rgba(30, 41, 59, 0.20)';
-        const w1a = project3D(-1, -0.35, -1, cx, cy, scale);
-        const w1b = project3D(1, -0.35, -1, cx, cy, scale);
-        const w1c = project3D(1, 1.0, -1, cx, cy, scale);
-        const w1d = project3D(-1, 1.0, -1, cx, cy, scale);
-        ctx.beginPath();
-        ctx.moveTo(w1a.sx, w1a.sy); ctx.lineTo(w1b.sx, w1b.sy);
-        ctx.lineTo(w1c.sx, w1c.sy); ctx.lineTo(w1d.sx, w1d.sy);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        const w2a = project3D(1, -0.35, -1, cx, cy, scale);
-        const w2b = project3D(1, -0.35, 1, cx, cy, scale);
-        const w2c = project3D(1, 1.0, 1, cx, cy, scale);
-        const w2d = project3D(1, 1.0, -1, cx, cy, scale);
-        ctx.beginPath();
-        ctx.moveTo(w2a.sx, w2a.sy); ctx.lineTo(w2b.sx, w2b.sy);
-        ctx.lineTo(w2c.sx, w2c.sy); ctx.lineTo(w2d.sx, w2d.sy);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = '#CBD5E1';
-        ctx.font = '10px "JetBrains Mono", monospace';
-        [20, 30, 40, 50].forEach(ivTick => {
-          const yPos = normZ(ivTick);
-          const lp = project3D(-1.05, yPos, -1, cx, cy, scale);
-          ctx.fillText(ivTick.toFixed(1), lp.sx - 28, lp.sy + 3);
-          const rp = project3D(1, yPos, 1.05, cx, cy, scale);
-          ctx.fillText(ivTick.toFixed(1), rp.sx + 6, rp.sy + 3);
-        });
-
-        const mTicks = [
-          { norm: -1, lbl: '80%' },
-          { norm: 0, lbl: '100%' },
-          { norm: 1, lbl: '120%' }
-        ];
-        ctx.fillStyle = '#94A3B8';
-        mTicks.forEach(t => {
-          const pt = project3D(t.norm, -0.40, 1.08, cx, cy, scale);
-          ctx.fillText(t.lbl, pt.sx - 10, pt.sy + 4);
-        });
-
-        const strikeLbl = project3D(0, -0.54, 1.18, cx, cy, scale);
-        ctx.fillStyle = '#F59E0B';
-        ctx.fillText('Moneyness / Strike', strikeLbl.sx - 48, strikeLbl.sy);
-
-        const tTicks = [
-          { norm: -1, lbl: '1M' },
-          { norm: 0, lbl: '6M' },
-          { norm: 1, lbl: '2Y' }
-        ];
-        ctx.fillStyle = '#94A3B8';
-        tTicks.forEach(t => {
-          const pt = project3D(-1.12, -0.40, t.norm, cx, cy, scale);
-          ctx.fillText(t.lbl, pt.sx - 16, pt.sy + 4);
-        });
-
-        const termLbl = project3D(-1.26, -0.54, 0, cx, cy, scale);
-        ctx.fillStyle = '#F59E0B';
-        ctx.fillText('Term', termLbl.sx - 12, termLbl.sy);
-      }
-
-      if (lookingFromTop) drawGridAndAxes();
-
-      const quads = [];
-      const nT = VOL_TERMS.length;
-      const nM = VOL_MONEYNESS.length;
-
-      for (let ti = 0; ti < nT - 1; ti++) {
-        const z0 = (ti / (nT - 1)) * 2 - 1;
-        const z1 = ((ti + 1) / (nT - 1)) * 2 - 1;
-        for (let mi = 0; mi < nM - 1; mi++) {
-          const x0 = (mi / (nM - 1)) * 2 - 1;
-          const x1 = ((mi + 1) / (nM - 1)) * 2 - 1;
-
-          const iv00 = grid[ti][mi];
-          const iv10 = grid[ti][mi + 1];
-          const iv11 = grid[ti + 1][mi + 1];
-          const iv01 = grid[ti + 1][mi];
-
-          const p00 = project3D(x0, normZ(iv00), z0, cx, cy, scale);
-          const p10 = project3D(x1, normZ(iv10), z0, cx, cy, scale);
-          const p11 = project3D(x1, normZ(iv11), z1, cx, cy, scale);
-          const p01 = project3D(x0, normZ(iv01), z1, cx, cy, scale);
-
-          const avgDepth = (p00.depth + p10.depth + p11.depth + p01.depth) / 4;
-          const avgIv = (iv00 + iv10 + iv11 + iv01) / 4;
-          quads.push({ pts: [p00, p10, p11, p01], depth: avgDepth, iv: avgIv });
-        }
-      }
-
-      quads.sort((a, b) => b.depth - a.depth);
-      quads.forEach(q => {
-        ctx.beginPath();
-        ctx.moveTo(q.pts[0].sx, q.pts[0].sy);
-        ctx.lineTo(q.pts[1].sx, q.pts[1].sy);
-        ctx.lineTo(q.pts[2].sx, q.pts[2].sy);
-        ctx.lineTo(q.pts[3].sx, q.pts[3].sy);
-        ctx.closePath();
-        ctx.fillStyle = getBloombergVolColor(q.iv);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-      });
-
-      if (!lookingFromTop) drawGridAndAxes();
-    }
-
-    function updateVolatilitySurface() {
-      const atm = parseFloat(document.getElementById('volAtmSlider')?.value) || 28;
-      const skew = parseFloat(document.getElementById('volSkewSlider')?.value) || 16;
-      const smile = parseFloat(document.getElementById('volSmileSlider')?.value) || 18;
-
-      const atmEl = document.getElementById('volAtmVal');
-      const skewEl = document.getElementById('volSkewVal');
-      const smileEl = document.getElementById('volSmileVal');
-      if (atmEl) atmEl.textContent = atm + '%';
-      if (skewEl) skewEl.textContent = (skew >= 0 ? '+' : '') + skew;
-      if (smileEl) smileEl.textContent = smile;
-
-      const grid = computeVolGrid(atm, skew, smile);
-      render3DVolCanvas(grid);
-      renderOvdvVolTable(grid);
-
-      const mIdx = parseInt(document.getElementById('sliceMoneynessSelect')?.value || '4', 10);
-      const tIdx = parseInt(document.getElementById('sliceTermSelect')?.value || '0', 10);
-
-      const termSeries = grid.map(row => Number(row[mIdx].toFixed(2)));
-      const skewSeries = grid[tIdx].map(val => Number(val.toFixed(2)));
-
-      const termCtx = document.getElementById('volTermSliceChart');
-      if (termCtx) {
-        if (volTermSliceInstance) volTermSliceInstance.destroy();
-        volTermSliceInstance = new Chart(termCtx, {
-          type: 'line',
-          data: {
-            labels: VOL_TERMS,
-            datasets: [{
-              label: 'IV %',
-              data: termSeries,
-              borderColor: '#EF4444',
-              backgroundColor: '#EF4444',
-              pointStyle: 'rectRot',
-              pointRadius: 5,
-              borderWidth: 1.8,
-              tension: 0.15
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { ticks: { color: '#CBD5E1', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.12)' } },
-              y: { min: 15, max: 55, ticks: { color: '#CBD5E1', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.12)' } }
-            }
-          }
-        });
-      }
-
-      const skewCtx = document.getElementById('volSkewSliceChart');
-      if (skewCtx) {
-        if (volSkewSliceInstance) volSkewSliceInstance.destroy();
-        volSkewSliceInstance = new Chart(skewCtx, {
-          type: 'line',
-          data: {
-            labels: VOL_MONEYNESS.map(m => m + '%'),
-            datasets: [{
-              label: 'IV %',
-              data: skewSeries,
-              borderColor: '#EF4444',
-              backgroundColor: '#EF4444',
-              pointStyle: 'rectRot',
-              pointRadius: 5,
-              borderWidth: 1.8,
-              tension: 0.15
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { ticks: { color: '#CBD5E1', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.12)' } },
-              y: { min: 15, max: 55, ticks: { color: '#CBD5E1', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.12)' } }
-            }
-          }
-        });
-      }
-    }
-
-    function bindVolSurfaceInteractions() {
-      const canvas = document.getElementById('volSurface3DCanvas');
-      if (!canvas) return;
-      canvas.style.touchAction = 'none';
-      canvas.addEventListener('mousedown', e => {
-        isDraggingVol = true;
-        lastVolMouse = { x: e.clientX, y: e.clientY };
-      });
-      window.addEventListener('mouseup', () => { isDraggingVol = false; });
-      window.addEventListener('mousemove', e => {
-        if (!isDraggingVol) return;
-        const dx = e.clientX - lastVolMouse.x;
-        const dy = e.clientY - lastVolMouse.y;
-        if (volInteractionMode === 'pan') {
-          volPanX += dx;
-          volPanY += dy;
-        } else if (volInteractionMode === 'zoom') {
-          volZoom = Math.max(0.55, Math.min(2.2, volZoom - dy * 0.005));
-        } else {
-          volRotY += dx * 0.008;
-          volRotX = Math.max(-1.45, Math.min(1.45, volRotX - dy * 0.008));
-        }
-        lastVolMouse = { x: e.clientX, y: e.clientY };
-        updateVolatilitySurface();
-      });
-      canvas.addEventListener('touchstart', e => {
-        if (e.touches.length === 1) {
-          isDraggingVol = true;
-          lastVolMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-        }
-      }, { passive: true });
-      canvas.addEventListener('touchmove', e => {
-        if (!isDraggingVol || e.touches.length !== 1) return;
-        e.preventDefault();
-        const dx = e.touches[0].clientX - lastVolMouse.x;
-        const dy = e.touches[0].clientY - lastVolMouse.y;
-        if (volInteractionMode === 'pan') {
-          volPanX += dx;
-          volPanY += dy;
-        } else if (volInteractionMode === 'zoom') {
-          volZoom = Math.max(0.55, Math.min(2.2, volZoom - dy * 0.005));
-        } else {
-          volRotY += dx * 0.008;
-          volRotX = Math.max(-1.45, Math.min(1.45, volRotX - dy * 0.008));
-        }
-        lastVolMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-        updateVolatilitySurface();
-      }, { passive: false });
-      canvas.addEventListener('touchend', () => { isDraggingVol = false; });
-    }
-
-    // =========================================================================
-    // 6. QUANTITATIVE DERIVATIVES SUITE (5 CORE TABS)
-    // =========================================================================
-    let activeQuantSuiteTab = 'dupire';
-
-    function renderQuantSuite(tabKey) {
-      if (tabKey) activeQuantSuiteTab = tabKey;
-      document.querySelectorAll('.qsuite-tab').forEach(btn => {
-        const isAct = btn.getAttribute('data-qtab') === activeQuantSuiteTab;
-        btn.className = isAct
-          ? 'qsuite-tab px-3.5 py-2 rounded-xl bg-quantGreen text-obsidian font-bold whitespace-nowrap'
-          : 'qsuite-tab px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300 whitespace-nowrap';
-      });
-
-      const container = document.getElementById('quantSuiteContent');
-      if (!container) return;
-
-      const { S, K, T, r, sigma, q } = getCalculatorInputs();
-      const bsm = computeBSM(S, K, T, r, sigma, q);
-
-      if (activeQuantSuiteTab === 'dupire') {
-        const localVol = (sigma * 100 * (1 + 0.14 * ((K - S) / S))).toFixed(2);
-        container.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
-            <div class="space-y-2">
-              <div class="text-quantGreen font-bold">Dupire Yerel Volatilite (Local Volatility)</div>
-              <p class="text-slate-400 leading-relaxed">Zımni volatilite yüzeyinden arbitrajsız anlık volatilite fonksiyonu $\\sigma_{\\text{loc}}(K, T)$ türetilir.</p>
-              <div class="text-slate-200 overflow-x-auto">$$\\sigma_{\\text{loc}}^2(K,T) = \\frac{\\frac{\\partial C}{\\partial T} + (r-q)K\\frac{\\partial C}{\\partial K} + qC}{\\frac{1}{2}K^2\\frac{\\partial^2 C}{\\partial K^2}}$$</div>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-borderDark flex flex-col justify-center space-y-2">
-              <div class="text-slate-400">Güncel Parametreler İçin Yerel Volatilite:</div>
-              <div class="text-2xl font-bold text-quantBlue">%${localVol}</div>
-              <div class="text-[11px] text-slate-400">ATM Zımni Volatilite: %${(sigma*100).toFixed(2)} • Skew Etkisi Dahil</div>
-            </div>
-          </div>`;
-      } else if (activeQuantSuiteTab === 'greeks2') {
-        const sqrtT = Math.sqrt(T);
-        const vanna = (-normPDF(bsm.d1) * bsm.d2 / sigma) / 100;
-        const vomma = (bsm.vega * bsm.d1 * bsm.d2) / sigma;
-        container.innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
-            <div class="p-4 rounded-xl bg-surface border border-borderDark">
-              <div class="text-slate-400">Vanna (∂Δ / ∂σ)</div>
-              <div class="text-xl font-bold text-quantGreen mt-1">${vanna.toFixed(4)}</div>
-              <p class="text-[11px] text-slate-400 mt-1">Volatilite değişiminde Delta kayması.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-borderDark">
-              <div class="text-slate-400">Vomma / Volga (∂ν / ∂σ)</div>
-              <div class="text-xl font-bold text-quantBlue mt-1">${vomma.toFixed(4)}</div>
-              <p class="text-[11px] text-slate-400 mt-1">Volatilite konveksitesi (kanat duyarlılığı).</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-borderDark">
-              <div class="text-slate-400">Gamma-Theta Oranı</div>
-              <div class="text-xl font-bold text-quantAmber mt-1">${Math.abs(bsm.gamma / (bsm.thetaC || -0.01)).toFixed(3)}</div>
-              <p class="text-[11px] text-slate-400 mt-1">Günlük zaman erimesine karşı konveksite verimi.</p>
-            </div>
-          </div>`;
-      } else if (activeQuantSuiteTab === 'strategies') {
-        const bullCall = Math.max(0, bsm.call - computeBSM(S, K * 1.1, T, r, sigma, q).call);
-        const straddle = bsm.call + bsm.put;
-        container.innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
-            <div class="p-4 rounded-xl bg-surface border border-borderDark space-y-1">
-              <div class="text-quantGreen font-bold">Bull Call Spread (K₁=${K.toFixed(0)} / K₂=${(K*1.1).toFixed(0)})</div>
-              <div class="text-lg font-bold text-white">Net Maliyet: ${bullCall.toFixed(2)}</div>
-              <div class="text-[11px] text-slate-400">Maksimum Kâr: ${((K * 0.1) - bullCall).toFixed(2)} • Sınırlı Risk &amp; Vega Korumalı</div>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-borderDark space-y-1">
-              <div class="text-quantAmber font-bold">Long ATM Straddle (K=${K.toFixed(0)})</div>
-              <div class="text-lg font-bold text-white">Toplam Prim: ${straddle.toFixed(2)}</div>
-              <div class="text-[11px] text-slate-400">Alt Başabaş: ${(K - straddle).toFixed(2)} • Üst Başabaş: ${(K + straddle).toFixed(2)}</div>
-            </div>
-          </div>`;
-      } else if (activeQuantSuiteTab === 'risk') {
-        const dailyVol = sigma / Math.sqrt(252);
-        const var99 = (2.326 * dailyVol * 100).toFixed(2);
-        const es99 = (2.665 * dailyVol * 100).toFixed(2);
-        container.innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
-            <div class="p-4 rounded-xl bg-surface border border-quantAmber/40">
-              <div class="text-slate-400">Günlük %99 Parametrik VaR</div>
-              <div class="text-2xl font-bold text-quantAmber mt-1">-%${var99}</div>
-              <div class="text-[11px] text-slate-400 mt-1">1 Milyon TL portföy için günlük eşik: -${(var99 * 10000).toLocaleString('tr-TR')} TL</div>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-quantRed/40">
-              <div class="text-slate-400">Günlük %99 Expected Shortfall (CVaR)</div>
-              <div class="text-2xl font-bold text-quantRed mt-1">-%${es99}</div>
-              <div class="text-[11px] text-slate-400 mt-1">Kuyruk aşımı beklenen kayıp: -${(es99 * 10000).toLocaleString('tr-TR')} TL</div>
-            </div>
-          </div>`;
-      } else {
-        const gexScore = ((bsm.gamma * S * S * 0.01) * 100).toFixed(2);
-        container.innerHTML = `
-          <div class="p-4 rounded-xl bg-surface border border-borderDark font-mono text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="text-quantBlue font-bold">Dealer Net Gamma Exposure (GEX)</div>
-              <p class="text-slate-400 mt-1">Pozitif GEX rejiminde piyasa yapıcılar yükselişte satış, düşüşte alış yaparak volatiliteyi bastırır.</p>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="text-[11px] text-slate-400 block">Birim Kontrat GEX</span>
-              <strong class="text-2xl text-quantGreen">+${gexScore}</strong>
-            </div>
-          </div>`;
-      }
-
-      if (window.renderMathInElement) {
-        renderMathInElement(container, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ]
-        });
-      }
-    }
-
-    function bindQuantSuiteInteractions() {
-      document.querySelectorAll('.qsuite-tab').forEach(btn => {
-        btn.addEventListener('click', () => renderQuantSuite(btn.getAttribute('data-qtab')));
-      });
-    }
-
-    // =========================================================================
-    // 7. 17-SERIES TCMB EVDS & TÜİK MACRO BENCHMARK LABORATORY
-    // =========================================================================
     const MACRO_LABELS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
     const MACRO_SERIES = [
-      { id: 'cpi_mom', name: 'TÜFE Aylık Yüzde Değişim (TÜİK)', cat: 'inflation', unit: '%', freq: 'Aylık', data: [6.70, 4.53, 3.16, 3.18, 3.37, 1.64, 3.23, 2.47, 2.97, 2.88, 2.24, 1.85] },
-      { id: 'hh_infl_exp', name: 'Hanehalkı 12 Ay Enflasyon Beklentisi', cat: 'inflation', unit: '%', freq: 'Aylık', data: [76.2, 75.8, 74.5, 73.9, 72.4, 71.5, 72.0, 73.1, 71.6, 67.2, 64.1, 61.5] },
-      { id: 'cb_reserves', name: 'Merkez Bankası Brüt Rezervleri', cat: 'reserves', unit: 'Milyon $', freq: 'Haftalık', data: [134200, 131800, 123600, 126900, 143600, 147900, 150400, 149800, 156400, 159200, 159300, 161400] },
-      { id: 'net_reserves', name: 'Swap Hariç Net Rezervler', cat: 'reserves', unit: 'Milyon $', freq: 'Haftalık', data: [-49500, -54200, -65100, -44800, -11200, 8400, 21500, 24900, 33800, 41200, 44400, 45800] },
-      { id: 'kkm_usd', name: 'Kur Korumalı Mevduat (KKM)', cat: 'reserves', unit: 'Milyar $', freq: 'Aylık', data: [78.4, 73.1, 69.5, 66.2, 61.8, 56.4, 51.2, 46.8, 42.1, 38.5, 34.3, 32.4] },
-      { id: 'deposits', name: 'Bankacılık Sektörü Mevduatlar', cat: 'money', unit: 'Milyar TL', freq: 'Haftalık', data: [14850, 15120, 15490, 15980, 16340, 16890, 17250, 17680, 18120, 18590, 19040, 19480] },
-      { id: 'bank_loans', name: 'Bankacılık Sektörü Krediler', cat: 'money', unit: 'Milyar TL', freq: 'Haftalık', data: [11920, 12340, 12890, 13210, 13580, 13940, 14290, 14650, 15020, 15380, 15740, 16110] },
-      { id: 'monetary_base', name: 'Parasal Taban', cat: 'money', unit: 'Milyar TL', freq: 'Haftalık', data: [1640, 1710, 1790, 1880, 1960, 2080, 2190, 2260, 2340, 2410, 2490, 2560] },
-      { id: 'm1_supply', name: 'M1 Para Arzı', cat: 'money', unit: 'Milyar TL', freq: 'Haftalık', data: [4820, 4950, 5120, 5290, 5410, 5620, 5780, 5910, 6080, 6240, 6390, 6540] },
-      { id: 'm2_supply', name: 'M2 Para Arzı', cat: 'money', unit: 'Milyar TL', freq: 'Haftalık', data: [14120, 14480, 14890, 15340, 15790, 16320, 16780, 17210, 17690, 18150, 18610, 19090] },
-      { id: 'm3_supply', name: 'M3 Para Arzı', cat: 'money', unit: 'Milyar TL', freq: 'Haftalık', data: [15210, 15590, 16040, 16520, 17010, 17580, 18090, 18560, 19080, 19590, 20110, 20640] },
-      { id: 'policy_rate', name: 'TCMB Politika Faizi', cat: 'rates', unit: '%', freq: 'Karar Bazlı', data: [45.0, 45.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 47.5, 47.5, 47.5] },
-      { id: 'overnight_rate', name: 'TCMB Gecelik Faiz Oranı', cat: 'rates', unit: '%', freq: 'Günlük', data: [45.1, 45.2, 50.1, 50.0, 49.9, 50.0, 49.8, 49.9, 49.8, 47.4, 47.4, 47.4] },
-      { id: 'tlref', name: 'TLREF Gecelik Referans Oranı', cat: 'rates', unit: '%', freq: 'Günlük', data: [45.05, 45.18, 50.12, 49.95, 49.88, 50.02, 49.76, 49.90, 49.82, 47.42, 47.40, 47.38] },
-      { id: 'bond_2y', name: '2 Yıllık Devlet Tahvili Faizi', cat: 'rates', unit: '%', freq: 'Günlük', data: [41.2, 42.5, 45.8, 44.9, 43.6, 42.8, 42.2, 41.9, 41.5, 41.0, 40.8, 40.65] },
-      { id: 'bond_10y', name: '10 Yıllık Devlet Tahvili Faizi', cat: 'rates', unit: '%', freq: 'Günlük', data: [27.4, 28.1, 30.2, 29.8, 29.1, 28.9, 29.4, 29.7, 30.1, 30.0, 29.9, 29.80] },
-      { id: 'bond_30y', name: '30 Yıllık Devlet Tahvili Faizi', cat: 'rates', unit: '%', freq: 'Günlük', data: [25.8, 26.4, 28.0, 27.7, 27.2, 27.0, 27.5, 27.8, 28.1, 28.0, 27.9, 27.85] }
+      { id: 'cpi_mom', name: 'TÜFE Aylık % Değişim', unit: '%', data: [6.70, 4.53, 3.16, 3.18, 3.37, 1.64, 3.23, 2.47, 2.97, 2.88, 2.24, 1.85] },
+      { id: 'cb_reserves', name: 'TCMB Brüt Rezervleri', unit: 'Milyon $', data: [134200, 131800, 123600, 126900, 143600, 147900, 150400, 149800, 156400, 159200, 159300, 161400] },
+      { id: 'net_reserves', name: 'Net Rezervler', unit: 'Milyon $', data: [-49500, -54200, -65100, -44800, -11200, 8400, 21500, 24900, 33800, 41200, 44400, 45800] },
+      { id: 'kkm_usd', name: 'KKM Bakiyesi', unit: 'Milyar $', data: [78.4, 73.1, 69.5, 66.2, 61.8, 56.4, 51.2, 46.8, 42.1, 38.5, 34.3, 32.4] },
+      { id: 'm1_supply', name: 'M1 Para Arzı', unit: 'Bin TL', data: [4820, 4950, 5120, 5290, 5410, 5620, 5780, 5910, 6080, 6240, 6390, 6540] },
+      { id: 'm2_supply', name: 'M2 Para Arzı', unit: 'Bin TL', data: [14120, 14480, 14890, 15340, 15790, 16320, 16780, 17210, 17690, 18150, 18610, 19090] },
+      { id: 'm3_supply', name: 'M3 Para Arzı', unit: 'Bin TL', data: [15210, 15590, 16040, 16520, 17010, 17580, 18090, 18560, 19080, 19590, 20110, 20640] },
+      { id: 'bank_loans', name: 'Bankacılık Sektörü Krediler', unit: 'Bin TL', data: [11920, 12340, 12890, 13210, 13580, 13940, 14290, 14650, 15020, 15380, 15740, 16110] },
+      { id: 'policy_rate', name: 'TCMB Politika Faizi', unit: '%', data: [45.0, 45.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 47.5, 47.5, 47.5] },
+      { id: 'tlref', name: 'TLREF Gecelik Oran', unit: '%', data: [45.05, 45.18, 50.12, 49.95, 49.88, 50.02, 49.76, 49.90, 49.82, 47.42, 47.40, 47.38] }
     ];
 
-    let activeMacroCat = 'all';
     let macroScaleMode = 'dual';
-    let macroBenchmarkChartInstance = null;
+    let macroChartInstance = null;
 
-    function populateMacroSelects(keepPrimary, keepSecondary) {
+    function populateMacroSelects() {
       const pSel = document.getElementById('macroPrimarySelect');
       const sSel = document.getElementById('macroSecondarySelect');
       if (!pSel || !sSel) return;
-
-      const filtered = activeMacroCat === 'all'
-        ? MACRO_SERIES
-        : MACRO_SERIES.filter(s => s.cat === activeMacroCat);
-
-      const curP = keepPrimary || pSel.value || filtered[0]?.id || 'net_reserves';
-      const curS = keepSecondary || sSel.value || (filtered[1]?.id || 'cpi_mom');
-
-      pSel.innerHTML = filtered.map(s => `<option value="${s.id}" ${s.id === curP ? 'selected' : ''}>${s.name} (${s.unit})</option>`).join('');
-      sSel.innerHTML = MACRO_SERIES.map(s => `<option value="${s.id}" ${s.id === curS ? 'selected' : ''}>${s.name} (${s.unit})</option>`).join('');
-    }
-
-    function setMacroCategory(cat) {
-      activeMacroCat = cat;
-      document.querySelectorAll('.mcat-btn').forEach(btn => {
-        const isAct = btn.getAttribute('data-mcat') === cat;
-        btn.className = isAct
-          ? 'mcat-btn px-3 py-1.5 rounded-lg bg-quantGreen text-obsidian font-bold'
-          : 'mcat-btn px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-slate-300';
-      });
-      populateMacroSelects();
-      renderMacroBenchmark();
+      pSel.innerHTML = MACRO_SERIES.map((s, i) => `<option value="${s.id}" ${i === 2 ? 'selected' : ''}>${s.name} (${s.unit})</option>`).join('');
+      sSel.innerHTML = MACRO_SERIES.map((s, i) => `<option value="${s.id}" ${i === 0 ? 'selected' : ''}>${s.name} (${s.unit})</option>`).join('');
     }
 
     function setMacroScaleMode(mode) {
       macroScaleMode = mode;
-      const dBtn = document.getElementById('scaleDualBtn');
-      const nBtn = document.getElementById('scaleNormBtn');
-      if (dBtn && nBtn) {
-        dBtn.className = mode === 'dual' ? 'flex-1 py-2.5 px-3 rounded-xl bg-quantBlue text-obsidian font-bold text-[11px]' : 'flex-1 py-2.5 px-3 rounded-xl bg-obsidian border border-borderDark text-slate-300 text-[11px]';
-        nBtn.className = mode === 'normalized' ? 'flex-1 py-2.5 px-3 rounded-xl bg-quantBlue text-obsidian font-bold text-[11px]' : 'flex-1 py-2.5 px-3 rounded-xl bg-obsidian border border-borderDark text-slate-300 text-[11px]';
-      }
       renderMacroBenchmark();
-    }
-
-    function applyMacroPreset(pId, sId) {
-      setMacroCategory('all');
-      populateMacroSelects(pId, sId);
-      renderMacroBenchmark();
-    }
-
-    function swapMacroSeries() {
-      const pSel = document.getElementById('macroPrimarySelect');
-      const sSel = document.getElementById('macroSecondarySelect');
-      if (!pSel || !sSel) return;
-      const tmp = pSel.value;
-      populateMacroSelects(sSel.value, tmp);
-      renderMacroBenchmark();
-    }
-
-    function computePearsonCorrelation(arr1, arr2) {
-      const n = Math.min(arr1.length, arr2.length);
-      const m1 = arr1.reduce((a, b) => a + b, 0) / n;
-      const m2 = arr2.reduce((a, b) => a + b, 0) / n;
-      let num = 0, d1 = 0, d2 = 0;
-      for (let i = 0; i < n; i++) {
-        const x = arr1[i] - m1;
-        const y = arr2[i] - m2;
-        num += x * y;
-        d1 += x * x;
-        d2 += y * y;
-      }
-      return (d1 === 0 || d2 === 0) ? 0 : num / Math.sqrt(d1 * d2);
-    }
-
-    function normalizeTo100(arr) {
-      const base = Math.abs(arr[0]) < 1e-6 ? 1 : Math.abs(arr[0]);
-      return arr.map(v => Number((100 + ((v - arr[0]) / base) * 100).toFixed(2)));
     }
 
     function renderMacroBenchmark() {
       const pId = document.getElementById('macroPrimarySelect')?.value || 'net_reserves';
       const sId = document.getElementById('macroSecondarySelect')?.value || 'cpi_mom';
-      const s1 = MACRO_SERIES.find(s => s.id === pId) || MACRO_SERIES[3];
+      const s1 = MACRO_SERIES.find(s => s.id === pId) || MACRO_SERIES[2];
       const s2 = MACRO_SERIES.find(s => s.id === sId) || MACRO_SERIES[0];
-
-      const last1 = s1.data[s1.data.length - 1];
-      const prev1 = s1.data[s1.data.length - 2];
-      const last2 = s2.data[s2.data.length - 1];
-      const prev2 = s2.data[s2.data.length - 2];
-      const corr = computePearsonCorrelation(s1.data, s2.data);
-
-      const sumEl = document.getElementById('macroSummaryCards');
-      if (sumEl) {
-        sumEl.innerHTML = `
-          <div class="p-4 rounded-xl bg-obsidian border border-quantGreen/40">
-            <div class="text-[11px] text-quantGreen truncate">${s1.name}</div>
-            <div class="text-xl font-bold text-white mt-1">${last1.toLocaleString('tr-TR')} <span class="text-xs text-slate-400">${s1.unit}</span></div>
-            <div class="text-[11px] text-slate-400 mt-1">Önceki: ${prev1.toLocaleString('tr-TR')} • Frekans: ${s1.freq}</div>
-          </div>
-          <div class="p-4 rounded-xl bg-obsidian border border-quantAmber/40">
-            <div class="text-[11px] text-quantAmber truncate">${s2.name}</div>
-            <div class="text-xl font-bold text-white mt-1">${last2.toLocaleString('tr-TR')} <span class="text-xs text-slate-400">${s2.unit}</span></div>
-            <div class="text-[11px] text-slate-400 mt-1">Önceki: ${prev2.toLocaleString('tr-TR')} • Frekans: ${s2.freq}</div>
-          </div>
-          <div class="p-4 rounded-xl bg-obsidian border border-quantBlue/40">
-            <div class="text-[11px] text-quantBlue">PEARSON KORELASYON (r)</div>
-            <div class="text-xl font-bold ${corr >= 0 ? 'text-quantGreen' : 'text-quantRed'} mt-1">${corr.toFixed(3)}</div>
-            <div class="text-[11px] text-slate-400 mt-1">${Math.abs(corr) > 0.7 ? 'Güçlü Doğrusal İlişki' : Math.abs(corr) > 0.35 ? 'Orta Düzey İlişki' : 'Zayıf Korelasyon'}</div>
-          </div>
-        `;
-      }
 
       const ctx = document.getElementById('macroBenchmarkChart');
       if (!ctx) return;
-      if (macroBenchmarkChartInstance) macroBenchmarkChartInstance.destroy();
+      if (macroChartInstance) macroChartInstance.destroy();
 
-      const d1 = macroScaleMode === 'normalized' ? normalizeTo100(s1.data) : s1.data;
-      const d2 = macroScaleMode === 'normalized' ? normalizeTo100(s2.data) : s2.data;
+      const norm = arr => {
+        const base = Math.abs(arr[0]) < 1e-6 ? 1 : Math.abs(arr[0]);
+        return arr.map(v => Number((100 + ((v - arr[0]) / base) * 100).toFixed(2)));
+      };
 
-      macroBenchmarkChartInstance = new Chart(ctx, {
+      const d1 = macroScaleMode === 'normalized' ? norm(s1.data) : s1.data;
+      const d2 = macroScaleMode === 'normalized' ? norm(s2.data) : s2.data;
+
+      macroChartInstance = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: MACRO_LABELS,
+          labels: MACRO_LABELS.slice(-Math.max(d1.length, d2.length)),
           datasets: [
-            {
-              label: `${s1.name} (${macroScaleMode === 'normalized' ? 'Baz=100' : s1.unit})`,
-              data: d1,
-              borderColor: '#10B981',
-              backgroundColor: 'rgba(16,185,129,0.12)',
-              yAxisID: 'y',
-              borderWidth: 2.5,
-              pointRadius: 3.5,
-              tension: 0.25
-            },
-            {
-              label: `${s2.name} (${macroScaleMode === 'normalized' ? 'Baz=100' : s2.unit})`,
-              data: d2,
-              borderColor: '#F59E0B',
-              backgroundColor: 'rgba(245,158,11,0.12)',
-              yAxisID: macroScaleMode === 'normalized' ? 'y' : 'y1',
-              borderWidth: 2.5,
-              pointRadius: 3.5,
-              tension: 0.25
-            }
+            { label: s1.name, data: d1, borderColor: '#10B981', yAxisID: 'y', borderWidth: 2.5, tension: 0.25 },
+            { label: s2.name, data: d2, borderColor: '#F59E0B', yAxisID: macroScaleMode === 'normalized' ? 'y' : 'y1', borderWidth: 2.5, tension: 0.25 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { labels: { color: '#E2E8F0', font: { family: 'JetBrains Mono', size: 11 } } }
-          },
+          plugins: { legend: { labels: { color: '#E2E8F0' } } },
           scales: {
-            x: { ticks: { color: '#94A3B8', font: { family: 'JetBrains Mono', size: 11 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
-            y: {
-              type: 'linear',
-              position: 'left',
-              ticks: { color: '#10B981', font: { family: 'JetBrains Mono', size: 10 } },
-              grid: { color: 'rgba(148,163,184,0.08)' }
-            },
-            y1: {
-              type: 'linear',
-              position: 'right',
-              display: macroScaleMode === 'dual',
-              ticks: { color: '#F59E0B', font: { family: 'JetBrains Mono', size: 10 } },
-              grid: { drawOnChartArea: false }
-            }
+            x: { ticks: { color: '#94A3B8' } },
+            y: { position: 'left', ticks: { color: '#10B981' } },
+            y1: { position: 'right', display: macroScaleMode === 'dual', ticks: { color: '#F59E0B' }, grid: { drawOnChartArea: false } }
           }
         }
       });
     }
 
-    function renderMainChart() {
-      populateMacroSelects('net_reserves', 'cpi_mom');
-      renderMacroBenchmark();
-    }
-
-    // =========================================================================
-    // 8. RESEARCH NOTES, TCMB PPK & YOUTUBE VIDEO LAB
-    // =========================================================================
-    let currentArticleFilter = 'Tümü';
-    let activeModalArticleId = null;
-
-    function getCategoryBadgeStyle(cat) {
-      if (cat === 'Türev opsiyon') return 'bg-quantBlue/15 text-quantBlue border border-quantBlue/30';
-      if (cat === 'Türkiye piyasa') return 'bg-quantGreen/15 text-quantGreen border border-quantGreen/30';
-      if (cat === 'Global') return 'bg-quantAmber/15 text-quantAmber border border-quantAmber/30';
-      if (cat === 'Risk analiz') return 'bg-quantRed/15 text-quantRed border border-quantRed/30';
-      return 'bg-slate-700/40 text-slate-300 border border-slate-600';
-    }
-
-    function filterArticles(cat) {
-      currentArticleFilter = cat;
-      document.querySelectorAll('.artcat-btn').forEach(btn => {
-        const isAct = btn.getAttribute('data-artcat') === cat;
-        btn.className = isAct
-          ? 'artcat-btn px-3.5 py-2 rounded-xl bg-quantGreen text-obsidian font-bold'
-          : 'artcat-btn px-3.5 py-2 rounded-xl bg-surface border border-borderDark text-slate-300';
-      });
-      renderArticles();
-    }
-
-    function renderArticles() {
-      const grid = document.getElementById('articlesGrid');
-      if (!grid) return;
-      const list = loadArticlesData();
-      const filtered = currentArticleFilter === 'Tümü'
-        ? list
-        : list.filter(a => a.category === currentArticleFilter);
-
-      grid.innerHTML = filtered.map(art => `
-        <article class="p-5 rounded-2xl bg-surface border border-borderDark hover:border-quantGreen/50 transition flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded font-mono text-[11px] ${getCategoryBadgeStyle(art.category)}">${art.category}</span>
-              <span class="text-[11px] font-mono text-slate-500">${art.date}</span>
-            </div>
-            <h3 class="text-base font-bold text-white leading-snug">${art.title}</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">${art.summary}</p>
-          </div>
-          <div class="pt-3 border-t border-borderDark flex items-center justify-between font-mono text-xs">
-            <button onclick="openArticleModal('${art.id}')" class="text-quantGreen font-semibold hover:underline">Analizi Oku →</button>
-            <button onclick="copyShareUrl('?note=${encodeURIComponent(art.id)}')" class="text-slate-400 hover:text-white">Paylaş ↗</button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function openArticleModal(id) {
-      const art = loadArticlesData().find(a => a.id === id);
-      if (!art) return;
-      activeModalArticleId = id;
-      document.getElementById('modalArticleBadge').className = 'px-2.5 py-1 rounded font-mono text-xs ' + getCategoryBadgeStyle(art.category);
-      document.getElementById('modalArticleBadge').textContent = art.category;
-      document.getElementById('modalArticleDate').textContent = art.date;
-      document.getElementById('modalArticleTitle').textContent = art.title;
-      document.getElementById('modalArticleBody').textContent = art.body;
-      document.getElementById('articleModal').classList.remove('hidden');
-    }
-
-    function closeArticleModal() {
-      document.getElementById('articleModal')?.classList.add('hidden');
-    }
-
-    function shareCurrentArticle() {
-      if (activeModalArticleId) copyShareUrl('?note=' + encodeURIComponent(activeModalArticleId));
-    }
-
-    function copyShareUrl(suffix) {
-      const url = window.location.origin + window.location.pathname + suffix;
-      const ta = document.createElement('textarea');
-      ta.value = url;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      showToast('Paylaşım bağlantısı panoya kopyalandı.');
-    }
-
-    function renderPpkSection() {
-      const sel = document.getElementById('ppkPeriodSelect');
-      const box = document.getElementById('ppkContentDisplay');
-      if (!sel || !box) return;
-
-      const entries = loadPpkEntries();
-      const prevVal = sel.value;
-      sel.innerHTML = entries.map(e => `<option value="${e.id}">${e.period} (${e.rate})</option>`).join('');
-      if (prevVal && entries.some(e => e.id === prevVal)) sel.value = prevVal;
-
-      const active = entries.find(e => e.id === sel.value) || entries[0];
-      if (!active) return;
-
-      box.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="p-4 rounded-xl bg-obsidian border border-borderDark space-y-2">
-            <div class="flex items-center justify-between font-mono text-xs">
-              <span class="text-slate-400">RESMİ PPK KARAR ÖZETİ</span>
-              <span class="px-2 py-0.5 rounded bg-quantAmber/15 text-quantAmber font-bold">${active.rate}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${active.official}</p>
-          </div>
-          <div class="p-4 rounded-xl bg-obsidian border border-quantGreen/30 space-y-2">
-            <div class="font-mono text-xs text-quantGreen font-semibold">CENSOREDQUANT ANALİST DEĞERLENDİRMESİ</div>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${active.comment}</p>
-          </div>
-        </div>
-      `;
-    }
-
-    function shareActivePpk() {
-      const id = document.getElementById('ppkPeriodSelect')?.value || '';
-      copyShareUrl('?ppk=' + encodeURIComponent(id));
-    }
-
-    function selectVideoLecture(videoId, startSec, tag, title, desc) {
-      const iframe = document.getElementById('youtubeMainPlayer');
-      if (iframe) {
-        const startParam = startSec > 0 ? `?start=${startSec}&autoplay=1` : '?autoplay=1';
-        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}${startParam}`;
-      }
-      const tEl = document.getElementById('activeVideoTitle');
-      const dEl = document.getElementById('activeVideoDesc');
-      const gEl = document.getElementById('activeVideoTag');
-      if (tEl) tEl.textContent = title;
-      if (dEl) dEl.textContent = desc;
-      if (gEl) gEl.textContent = tag;
-    }
-
-    // =========================================================================
-    // 9. SECRET ADMIN STUDIO (#panel or Ctrl + Shift + Q)
-    // =========================================================================
-    async function sha256Hex(str) {
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0).toString(16);
-    }
-
-    function openAdminPanel() {
-      document.getElementById('adminStudioModal')?.classList.remove('hidden');
-      const pinEl = document.getElementById('adminPinInput');
-      if (pinEl) { pinEl.value = ''; pinEl.focus(); }
-    }
-
-    function closeAdminPanel() {
-      document.getElementById('adminStudioModal')?.classList.add('hidden');
-      if (window.location.hash === '#panel') {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    }
-
-    async function verifyAdminPin() {
-      const entered = (document.getElementById('adminPinInput')?.value || '').trim();
-      if (!entered) return;
-      const enteredHash = await sha256Hex(PIN_SALT + entered);
-      let storedHash = localStorage.getItem(STORAGE_KEYS.PIN_HASH);
-      if (!storedHash) {
-        const defaultRef = [50, 48, 50, 54, 48, 49].map(c => String.fromCharCode(c)).join('');
-        storedHash = await sha256Hex(PIN_SALT + defaultRef);
-      }
-
-      if (enteredHash === storedHash) {
-        document.getElementById('adminLoginGate')?.classList.add('hidden');
-        document.getElementById('adminWorkspace')?.classList.remove('hidden');
-        renderAdminNotesList();
-        const carryBox = document.getElementById('adminCarryText');
-        if (carryBox) carryBox.value = loadCarryCommentary();
-        showToast('Stüdyo oturumu açıldı.');
-      } else {
-        showToast('Hatalı yönetici şifresi.');
-      }
-    }
-
-    function switchPanelTab(tab) {
-      document.querySelectorAll('.ptab-btn').forEach(btn => {
-        const isAct = btn.getAttribute('data-ptab') === tab;
-        btn.className = isAct
-          ? 'ptab-btn px-3.5 py-2 rounded-xl bg-quantGreen text-obsidian font-bold'
-          : 'ptab-btn px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300';
-      });
-      document.getElementById('panelTabNotes')?.classList.toggle('hidden', tab !== 'notes');
-      document.getElementById('panelTabPpk')?.classList.toggle('hidden', tab !== 'ppk');
-      document.getElementById('panelTabCarry')?.classList.toggle('hidden', tab !== 'carry');
-      document.getElementById('panelTabExport')?.classList.toggle('hidden', tab !== 'export');
-    }
-
-    function renderAdminNotesList() {
-      const el = document.getElementById('adminNotesList');
-      if (!el) return;
-      const list = loadArticlesData();
-      el.innerHTML = list.map(a => `
-        <div class="p-2.5 rounded-lg bg-obsidian border border-borderDark flex items-center justify-between gap-2 text-xs font-mono">
-          <span class="truncate text-slate-200">[${a.category}] ${a.title}</span>
-          <button onclick="adminDeleteNote('${a.id}')" class="px-2 py-1 rounded bg-quantRed/20 text-quantRed shrink-0">Sil</button>
-        </div>
-      `).join('');
-    }
-
-    function adminAddResearchNote() {
-      const category = document.getElementById('adminNoteCategory')?.value || 'Genel araştırma';
-      const date = document.getElementById('adminNoteDate')?.value || 'Aralık 2026';
-      const title = (document.getElementById('adminNoteTitle')?.value || '').trim();
-      const summary = (document.getElementById('adminNoteSummary')?.value || '').trim();
-      const body = (document.getElementById('adminNoteBody')?.value || '').trim();
-
-      if (!title || !summary) {
-        showToast('Lütfen başlık ve kısa özet alanlarını doldurun.');
-        return;
-      }
-
-      const list = loadArticlesData();
-      list.unshift({
-        id: 'art-' + Date.now(),
-        category,
-        date,
-        title,
-        summary,
-        body: body || summary
-      });
-      saveArticlesData(list);
-      renderArticles();
-      renderAdminNotesList();
-      document.getElementById('adminNoteTitle').value = '';
-      document.getElementById('adminNoteSummary').value = '';
-      document.getElementById('adminNoteBody').value = '';
-      showToast('Yeni araştırma notu yayınlandı!');
-    }
-
-    function adminDeleteNote(id) {
-      const list = loadArticlesData().filter(a => a.id !== id);
-      saveArticlesData(list);
-      renderArticles();
-      renderAdminNotesList();
-      showToast('Araştırma notu silindi.');
-    }
-
-    function adminAddPpkEntry() {
-      const period = (document.getElementById('adminPpkPeriod')?.value || '').trim();
-      const rate = (document.getElementById('adminPpkRate')?.value || '').trim();
-      const official = (document.getElementById('adminPpkOfficial')?.value || '').trim();
-      const comment = (document.getElementById('adminPpkComment')?.value || '').trim();
-
-      if (!period || !official) {
-        showToast('Lütfen toplantı dönemi ve karar metnini girin.');
-        return;
-      }
-
-      const entries = loadPpkEntries();
-      entries.unshift({
-        id: 'ppk-' + Date.now(),
-        period,
-        rate: rate || '%47.50',
-        official,
-        comment: comment || 'CensoredQuant değerlendirmesi eklendi.'
-      });
-      savePpkEntries(entries);
-      renderPpkSection();
-      showToast('Yeni PPK kararı ve analist yorumu yayınlandı!');
-    }
-
-    function adminSaveCarryComment() {
-      const val = (document.getElementById('adminCarryText')?.value || '').trim();
-      if (!val) return;
-      localStorage.setItem(STORAGE_KEYS.CARRY_COMMENT, val);
-      renderCarryTradeModule();
-      showToast('Carry Trade analist yorumu güncellendi!');
-    }
-
-    async function adminChangePin() {
-      const newPin = (document.getElementById('adminNewPinInput')?.value || '').trim();
-      if (newPin.length < 4) {
-        showToast('Yeni şifre en az 4 karakter olmalıdır.');
-        return;
-      }
-      const newHash = await sha256Hex(PIN_SALT + newPin);
-      localStorage.setItem(STORAGE_KEYS.PIN_HASH, newHash);
-      document.getElementById('adminNewPinInput').value = '';
-      showToast('Yönetici PIN şifresi başarıyla güncellendi.');
-    }
-
-    function downloadUpdatedHtml() {
-      const htmlStr = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'index.html';
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast('Güncel index.html dosyası indirildi.');
-    }
-
-    // =========================================================================
-    // 10. INITIALIZATION & GLOBAL LISTENERS
-    // =========================================================================
     async function loadEvdsDataJson() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return false;
-        const payload = await res.json();
-
-        // 1. Update FX Carry Trade pairs & top ticker strip
-        if (payload && payload.fx) {
-          CARRY_PAIRS.forEach(p => {
-            if (payload.fx[p.id] !== undefined && !isNaN(payload.fx[p.id])) {
-              const spot = Number(payload.fx[p.id]);
-              p.spot = spot;
-              if (p.quoteMode === 'funding_per_target_inv') {
-                p.baseFwd = Number((spot * 1.12).toFixed(2));
-              }
-            }
-          });
-          const tUsd = document.getElementById('tickerUsdTry');
-          const tEur = document.getElementById('tickerEurTry');
-          if (tUsd && payload.fx['USD/TRY']) tUsd.textContent = Number(payload.fx['USD/TRY']).toFixed(4);
-          if (tEur && payload.fx['EUR/TRY']) tEur.textContent = Number(payload.fx['EUR/TRY']).toFixed(4);
-          renderCarryTradeModule();
-        }
-
-        // 2. Update 17 TCMB EVDS & TÜİK Macro Benchmark series
-        if (payload && payload.macro) {
-          MACRO_SERIES.forEach(s => {
-            const arr = payload.macro[s.id];
-            if (Array.isArray(arr) && arr.length > 0) {
-              s.data = arr;
-            }
-          });
-          renderMacroBenchmark();
-        }
-
-        if (payload && payload.updated_at) {
-          showToast(`EVDS verileri güncellendi (${payload.updated_at})`);
-        }
-        return true;
-      } catch (e) {
-        return false;
+      const dataSources = [
+        './data.json?t=' + Date.now(),
+        'https://raw.githubusercontent.com/gokkayahmet/data-science-capstone-coursera/main/data.json?t=' + Date.now()
+      ];
+      let payload = null;
+      for (const url of dataSources) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res.ok) { payload = await res.json(); break; }
+        } catch (e) {}
       }
+      if (!payload) return false;
+
+      if (payload.fx) {
+        CARRY_PAIRS.forEach(p => {
+          if (payload.fx[p.id] !== undefined && !isNaN(payload.fx[p.id])) {
+            p.spot = Number(payload.fx[p.id]);
+            if (p.quoteMode === 'funding_per_target_inv') p.baseFwd = Number((p.spot * 1.12).toFixed(2));
+          }
+        });
+        if (payload.fx['USD/TRY']) document.getElementById('tickerUsdTry').textContent = Number(payload.fx['USD/TRY']).toFixed(4);
+        if (payload.fx['EUR/TRY']) document.getElementById('tickerEurTry').textContent = Number(payload.fx['EUR/TRY']).toFixed(4);
+        renderCarryTradeModule();
+      }
+
+      if (payload.macro) {
+        MACRO_SERIES.forEach(s => {
+          if (Array.isArray(payload.macro[s.id]) && payload.macro[s.id].length > 0) s.data = payload.macro[s.id];
+        });
+        renderMacroBenchmark();
+      }
+
+      if (payload.global || payload.tr_market) {
+        if (payload.global) GLOBAL_MARKET_LIVE = payload.global;
+        if (payload.tr_market) TR_MARKET_LIVE = payload.tr_market;
+        renderMarketSections();
+      }
+
+      if (payload.updated_at) showToast(`Veriler güncellendi (${payload.updated_at})`);
+      return true;
     }
 
-    function initPlatform() {
+    window.addEventListener('load', () => {
       initCarryTradeSelects();
       renderCarryTradeModule();
       renderMarketSections();
       calculateOptionBlackScholes();
-      bindVolSurfaceInteractions();
-      updateVolatilitySurface();
-      bindQuantSuiteInteractions();
-      renderQuantSuite('dupire');
-      renderMainChart();
-      renderArticles();
-      renderPpkSection();
-      loadEvdsDataJson().then(loaded => {
-        if (!loaded) syncLiveFxRates(false);
-      });
-
-      const params = new URLSearchParams(window.location.search);
-      const sharedNote = params.get('note');
-      if (sharedNote) openArticleModal(sharedNote);
-
-      if (window.location.hash === '#panel') openAdminPanel();
-
-      if (window.renderMathInElement) {
-        renderMathInElement(document.body, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ]
-        });
-      }
-    }
-
-    window.addEventListener('hashchange', () => {
-      if (window.location.hash === '#panel') openAdminPanel();
+      populateMacroSelects();
+      renderMacroBenchmark();
+      loadEvdsDataJson().then(ok => { if (!ok) syncLiveFxRates(false); });
     });
-
-    window.addEventListener('keydown', e => {
-      if (e.ctrlKey && e.shiftKey && (e.key === 'Q' || e.key === 'q')) {
-        e.preventDefault();
-        openAdminPanel();
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      updateVolatilitySurface();
-    });
-
-    window.addEventListener('load', initPlatform);
   </script>
 </body>
 </html>
