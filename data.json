@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20 11:59 UTC",
-  "source": "TCMB EVDS API",
+  "updated_at": "2026-12-20 12:58 UTC",
+  "source": "TCMB EVDS & Yahoo Finance API",
   "fx": {
     "USD/TRY": 51.2131,
     "EUR/TRY": 54.7647,
@@ -211,5 +211,74 @@
       47.91,
       46.86
     ]
+  },
+  "global": {
+    "sp500": {
+      "price": 7301.33,
+      "diff": 104.73,
+      "pct": 1.46
+    },
+    "ndx": {
+      "price": 27826.76,
+      "diff": 420.47,
+      "pct": 1.53
+    },
+    "dax": {
+      "price": 25464.88,
+      "diff": 289.37,
+      "pct": 1.15
+    },
+    "n225": {
+      "price": 60482.35,
+      "diff": 716.39,
+      "pct": 1.2
+    },
+    "vix": {
+      "price": 17.39,
+      "diff": -2.99,
+      "pct": -14.67
+    },
+    "move": {
+      "price": 87.04,
+      "diff": -0.8,
+      "pct": -0.91
+    },
+    "us2y": {
+      "price": 4.29,
+      "diff": 0.01,
+      "pct": 0.23
+    },
+    "us10y": {
+      "price": 4.98,
+      "diff": 0.01,
+      "pct": 0.16
+    },
+    "us30y": {
+      "price": 5.37,
+      "diff": 0.01,
+      "pct": 0.15
+    },
+    "dxy": {
+      "price": 106.29,
+      "diff": 0.24,
+      "pct": 0.23
+    },
+    "gold": {
+      "price": 3677.9,
+      "diff": -56.7,
+      "pct": -1.52
+    },
+    "brent": {
+      "price": 87.8,
+      "diff": -1.86,
+      "pct": -2.07
+    }
+  },
+  "tr_market": {
+    "bist100": {
+      "price": 11010.0,
+      "diff": 118.5,
+      "pct": 1.09
+    }
   }
 }
