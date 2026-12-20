@@ -6,25 +6,25 @@ import urllib.parse
 
 EVDS_API_KEY = os.environ.get("EVDS_API_KEY", "").strip()
 
-# 17 Makro & Parasal Gösterge (EVDS Seri Kodları)
+# 17 Makro & Parasal Gösterge (Her biri için birincil + alternatif EVDS seri kodları)
 MACRO_SERIES_MAP = {
-    "cpi_mom":        {"code": "TP.FG.J0",          "freq": 5}, # TÜFE Aylık Değişim
-    "hh_infl_exp":    {"code": "TP.ENFBEK.I1",      "freq": 5}, # 12 Ay Sonrası Enflasyon Beklentisi
-    "cb_reserves":    {"code": "TP.AB.TOPLAM",      "freq": 3}, # TCMB Brüt Rezervleri
-    "net_reserves":   {"code": "TP.AB.B1",          "freq": 3}, # Net Rezervler
-    "kkm_usd":        {"code": "TP.KKM.K1",         "freq": 5}, # KKM Bakiyesi
-    "deposits":       {"code": "TP.TRY.MT06",       "freq": 3}, # Bankacılık Mevduatları
-    "bank_loans":     {"code": "TP.KREDI.L001",     "freq": 3}, # Bankacılık Kredileri
-    "monetary_base":  {"code": "TP.PR.ARZ01",       "freq": 3}, # Parasal Taban
-    "m1_supply":      {"code": "TP.PR.ARZ11",       "freq": 3}, # M1 Para Arzı
-    "m2_supply":      {"code": "TP.PR.ARZ12",       "freq": 3}, # M2 Para Arzı
-    "m3_supply":      {"code": "TP.PR.ARZ13",       "freq": 3}, # M3 Para Arzı
-    "policy_rate":    {"code": "TP.PF.FF.GUN",      "freq": 1}, # TCMB Politika Faizi
-    "overnight_rate": {"code": "TP.APIFON4",        "freq": 1}, # TCMB Gecelik Faiz Oranı
-    "tlref":          {"code": "TP.BISTTLREF.ORAN", "freq": 1}, # TLREF Gecelik Referans Oranı
-    "bond_2y":        {"code": "TP.DIBSF.2Y",       "freq": 1}, # 2Y Devlet Tahvili Faizi
-    "bond_10y":       {"code": "TP.DIBSF.10Y",      "freq": 1}, # 10Y Devlet Tahvili Faizi
-    "bond_30y":       {"code": "TP.DIBSF.30Y",      "freq": 1}, # 30Y Devlet Tahvili Faizi
+    "cpi_mom":        {"codes": ["TP.FG.J0"],                                 "freq": 5, "pct_change": True},  # TÜFE Aylık % Değişim
+    "hh_infl_exp":    {"codes": ["TP.ENFBEK.I1", "TP.ENFBEK.H1", "TP.ENFBEK.I2"], "freq": 5},                 # 12 Ay Sonrası Enflasyon Beklentisi
+    "cb_reserves":    {"codes": ["TP.AB.TOPLAM"],                             "freq": 3},                      # TCMB Brüt Rezervleri
+    "net_reserves":   {"codes": ["TP.AB.B1"],                                 "freq": 3},                      # Net Rezervler
+    "kkm_usd":        {"codes": ["TP.KKM.K1"],                                "freq": 5},                      # KKM Bakiyesi
+    "deposits":       {"codes": ["TP.TRY.MT06"],                              "freq": 3},                      # Bankacılık Mevduatları
+    "bank_loans":     {"codes": ["TP.KREDI.L001", "TP.BKR.K1", "TP.KREDI.L002"], "freq": 3},                  # Bankacılık Kredileri
+    "monetary_base":  {"codes": ["TP.PR.ARZ01", "TP.PR.ARZ.01", "TP.AB.A01"], "freq": 3},                     # Parasal Taban
+    "m1_supply":      {"codes": ["TP.PR.ARZ11", "TP.PR.ARZ.11", "TP.PR.ARZ02"], "freq": 3},                   # M1 Para Arzı
+    "m2_supply":      {"codes": ["TP.PR.ARZ12", "TP.PR.ARZ.12", "TP.PR.ARZ03"], "freq": 3},                   # M2 Para Arzı
+    "m3_supply":      {"codes": ["TP.PR.ARZ13", "TP.PR.ARZ.13", "TP.PR.ARZ04"], "freq": 3},                   # M3 Para Arzı
+    "policy_rate":    {"codes": ["TP.PF.FF.GUN", "TP.APIFON4", "TP.PF.PPF"],  "freq": 1},                     # TCMB Politika Faizi
+    "overnight_rate": {"codes": ["TP.APIFON4"],                               "freq": 1},                      # TCMB Gecelik Faiz Oranı
+    "tlref":          {"codes": ["TP.BISTTLREF.ORAN"],                        "freq": 1},                      # TLREF Gecelik Referans Oranı
+    "bond_2y":        {"codes": ["TP.DIBSF.2Y", "TP.MT2Y", "TP.KTF17"],       "freq": 1},                     # 2Y Devlet Tahvili Faizi
+    "bond_10y":       {"codes": ["TP.DIBSF.10Y", "TP.MT10Y", "TP.KTF18"],     "freq": 1},                     # 10Y Devlet Tahvili Faizi
+    "bond_30y":       {"codes": ["TP.DIBSF.30Y", "TP.MT30Y"],                 "freq": 1},                     # 30Y Devlet Tahvili Faizi
 }
 
 # Döviz Kurları (TCMB EVDS Döviz Alış Kurları)
@@ -86,6 +86,20 @@ def fetch_evds_series(series_code, start_date, end_date, freq=None):
             last_err = f"{url} -> {e}"
             continue
     raise ValueError(last_err or "EVDS yanıt vermedi")
+
+def fetch_first_valid_series(codes, start_date, end_date, freq=None):
+    """Verilen seri kodlarından ilk veri döndüreni çeker."""
+    for code in codes:
+        try:
+            items = fetch_evds_series(code, start_date, end_date, freq)
+            evds_field = code.replace(".", "_")
+            vals = [parse_float(it.get(evds_field)) for it in items]
+            vals = [v for v in vals if v is not None]
+            if vals:
+                return code, vals
+        except Exception:
+            continue
+    return None, []
 
 def fetch_fallback_fx():
     """EVDS erişilemediğinde 8 FX kurunu açık piyasa API'sinden doldurur."""
@@ -159,29 +173,40 @@ def main():
     if "USD/TRY" in fx_raw and "CHF/TRY" in fx_raw and fx_raw["CHF/TRY"] > 0:
         output["fx"]["USD/CHF"] = round(fx_raw["USD/TRY"] / fx_raw["CHF/TRY"], 4)
 
-    # Eğer EVDS'den FX gelmediyse yedek açık piyasa API'sini kullan
-    if len(output["fx"]) == 0:
+    # Eğer EVDS'den eksik kalan FX kuru varsa (ör. BRL/JPY) yedek açık piyasa API'sinden tamamla
+    if len(output["fx"]) < 8:
         try:
             fallback_fx = fetch_fallback_fx()
-            if fallback_fx:
-                output["fx"].update(fallback_fx)
-                print(f"[FX YEDEK] {len(fallback_fx)} döviz kuru open.er-api.com üzerinden çekildi.")
+            for k, v in fallback_fx.items():
+                if k not in output["fx"]:
+                    output["fx"][k] = v
+                    print(f"[FX TAMAMLAMA] {k}: {v} (open.er-api.com)")
         except Exception as e:
             print(f"[FX YEDEK HATA]: {e}")
 
     # 2. 17 Makro Seriyi Çek (Son 12 Gözlem)
     for series_id, meta in MACRO_SERIES_MAP.items():
         try:
-            items = fetch_evds_series(meta["code"], start_macro, end_date, meta["freq"])
-            evds_field = meta["code"].replace(".", "_")
-            vals = [parse_float(it.get(evds_field)) for it in items]
-            vals = [round(v, 2) for v in vals if v is not None]
-            if len(vals) >= 12:
-                output["macro"][series_id] = vals[-12:]
-            elif vals:
-                output["macro"][series_id] = vals
+            used_code, vals = fetch_first_valid_series(meta["codes"], start_macro, end_date, meta.get("freq"))
+            if not vals:
+                print(f"[MAKRO EKSİK] {series_id} - denenen kodlar: {meta['codes']}")
+                continue
+
+            # TÜFE endeksini aylık % değişime çevir
+            if meta.get("pct_change") and len(vals) >= 2:
+                pct_vals = []
+                for i in range(1, len(vals)):
+                    prev = vals[i - 1]
+                    if prev and prev != 0:
+                        pct_vals.append(round(((vals[i] - prev) / prev) * 100, 2))
+                vals = pct_vals
+            else:
+                vals = [round(v, 2) for v in vals]
+
+            output["macro"][series_id] = vals[-12:] if len(vals) >= 12 else vals
+            print(f"[MAKRO OK] {series_id} ({used_code}): {len(output['macro'][series_id])} gözlem")
         except Exception as e:
-            print(f"[MAKRO UYARI] {series_id} ({meta['code']}): {e}")
+            print(f"[MAKRO UYARI] {series_id}: {e}")
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
