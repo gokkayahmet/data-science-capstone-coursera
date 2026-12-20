@@ -8,23 +8,23 @@ EVDS_API_KEY = os.environ.get("EVDS_API_KEY", "").strip()
 
 # 17 Makro & Parasal Gösterge (Her biri için birincil + alternatif EVDS seri kodları)
 MACRO_SERIES_MAP = {
-    "cpi_mom":        {"codes": ["TP.FG.J0"],                                 "freq": 5, "pct_change": True},  # TÜFE Aylık % Değişim
-    "hh_infl_exp":    {"codes": ["TP.ENFBEK.I1", "TP.ENFBEK.H1", "TP.ENFBEK.I2"], "freq": 5},                 # 12 Ay Sonrası Enflasyon Beklentisi
-    "cb_reserves":    {"codes": ["TP.AB.TOPLAM"],                             "freq": 3},                      # TCMB Brüt Rezervleri
-    "net_reserves":   {"codes": ["TP.AB.B1"],                                 "freq": 3},                      # Net Rezervler
-    "kkm_usd":        {"codes": ["TP.KKM.K1"],                                "freq": 5},                      # KKM Bakiyesi
-    "deposits":       {"codes": ["TP.TRY.MT06"],                              "freq": 3},                      # Bankacılık Mevduatları
-    "bank_loans":     {"codes": ["TP.KREDI.L001", "TP.BKR.K1", "TP.KREDI.L002"], "freq": 3},                  # Bankacılık Kredileri
-    "monetary_base":  {"codes": ["TP.PR.ARZ01", "TP.PR.ARZ.01", "TP.AB.A01"], "freq": 3},                     # Parasal Taban
-    "m1_supply":      {"codes": ["TP.PR.ARZ11", "TP.PR.ARZ.11", "TP.PR.ARZ02"], "freq": 3},                   # M1 Para Arzı
-    "m2_supply":      {"codes": ["TP.PR.ARZ12", "TP.PR.ARZ.12", "TP.PR.ARZ03"], "freq": 3},                   # M2 Para Arzı
-    "m3_supply":      {"codes": ["TP.PR.ARZ13", "TP.PR.ARZ.13", "TP.PR.ARZ04"], "freq": 3},                   # M3 Para Arzı
-    "policy_rate":    {"codes": ["TP.PF.FF.GUN", "TP.APIFON4", "TP.PF.PPF"],  "freq": 1},                     # TCMB Politika Faizi
-    "overnight_rate": {"codes": ["TP.APIFON4"],                               "freq": 1},                      # TCMB Gecelik Faiz Oranı
-    "tlref":          {"codes": ["TP.BISTTLREF.ORAN"],                        "freq": 1},                      # TLREF Gecelik Referans Oranı
-    "bond_2y":        {"codes": ["TP.DIBSF.2Y", "TP.MT2Y", "TP.KTF17"],       "freq": 1},                     # 2Y Devlet Tahvili Faizi
-    "bond_10y":       {"codes": ["TP.DIBSF.10Y", "TP.MT10Y", "TP.KTF18"],     "freq": 1},                     # 10Y Devlet Tahvili Faizi
-    "bond_30y":       {"codes": ["TP.DIBSF.30Y", "TP.MT30Y"],                 "freq": 1},                     # 30Y Devlet Tahvili Faizi
+    "cpi_mom":        {"codes": ["TP.FG.J0"],                                                                 "freq": 5, "pct_change": True},  # TÜFE Aylık % Değişim
+    "hh_infl_exp":    {"codes": ["TP.ENFBEK.I1", "TP.ENFBEK.H1", "TP.ENFBEK.I2", "TP.ENFBEK.B2", "TP.DK.ENF"], "freq": 5},                     # 12 Ay Sonrası Enflasyon Beklentisi
+    "cb_reserves":    {"codes": ["TP.AB.TOPLAM"],                                                             "freq": 3},                      # TCMB Brüt Rezervleri
+    "net_reserves":   {"codes": ["TP.AB.B1"],                                                                 "freq": 3},                      # Net Rezervler
+    "kkm_usd":        {"codes": ["TP.KKM.K1"],                                                                "freq": 5},                      # KKM Bakiyesi
+    "deposits":       {"codes": ["TP.TRY.MT06"],                                                              "freq": 3},                      # Bankacılık Mevduatları
+    "bank_loans":     {"codes": ["TP.KREDI.L001", "TP.BKR.K1", "TP.KREDI.L002", "TP.BKR.K2", "TP.KREDI.01"],   "freq": 3},                      # Bankacılık Kredileri
+    "monetary_base":  {"codes": ["TP.PR.ARZ01", "TP.PR.ARZ.01", "TP.AB.A01"],                                 "freq": 3},                      # Parasal Taban
+    "m1_supply":      {"codes": ["TP.PR.ARZ11", "TP.PR.ARZ.11", "TP.PR.ARZ02", "TP.PR.ARZ.02", "TP.PR.M1"],    "freq": 3},                      # M1 Para Arzı
+    "m2_supply":      {"codes": ["TP.PR.ARZ12", "TP.PR.ARZ.12", "TP.PR.ARZ03", "TP.PR.ARZ.03", "TP.PR.M2"],    "freq": 3},                      # M2 Para Arzı
+    "m3_supply":      {"codes": ["TP.PR.ARZ13", "TP.PR.ARZ.13", "TP.PR.ARZ04", "TP.PR.ARZ.04", "TP.PR.M3"],    "freq": 3},                      # M3 Para Arzı
+    "policy_rate":    {"codes": ["TP.PF.FF.GUN", "TP.APIFON4", "TP.PF.PPF"],                                  "freq": 1},                      # TCMB Politika Faizi
+    "overnight_rate": {"codes": ["TP.APIFON4"],                                                               "freq": 1},                      # TCMB Gecelik Faiz Oranı
+    "tlref":          {"codes": ["TP.BISTTLREF.ORAN"],                                                        "freq": 1},                      # TLREF Gecelik Referans Oranı
+    "bond_2y":        {"codes": ["TP.DIBSF.2Y", "TP.MT2Y", "TP.KTF17"],                                       "freq": 1},                      # 2Y Devlet Tahvili Faizi
+    "bond_10y":       {"codes": ["TP.DIBSF.10Y", "TP.MT10Y", "TP.KTF18"],                                     "freq": 1},                      # 10Y Devlet Tahvili Faizi
+    "bond_30y":       {"codes": ["TP.DIBSF.30Y", "TP.MT30Y", "TP.KTF19"],                                     "freq": 1},                      # 30Y Devlet Tahvili Faizi
 }
 
 # Döviz Kurları (TCMB EVDS Döviz Alış Kurları)
